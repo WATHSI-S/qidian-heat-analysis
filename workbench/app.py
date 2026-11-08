@@ -157,6 +157,14 @@ def create_app(data_dir=None, private_dir=None, site_dir=None):
                          (pid, project.model_dump_json(), now()))
         return dict(id=pid, **project.model_dump())
 
+    @app.delete('/api/projects/{pid}')
+    def delete_project(pid: str):
+        with sqlite3.connect(db) as conn:
+            deleted = conn.execute('DELETE FROM projects WHERE id=?', (pid,))
+            if not deleted.rowcount:
+                raise HTTPException(404, '项目不存在')
+        return {'deleted': True}
+
     @app.post('/api/catalog/refresh')
     def reload_catalog():
         return refresh()

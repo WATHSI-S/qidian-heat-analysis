@@ -33,6 +33,19 @@ def test_roundtrip_and_restart(client, tmp_path):
     assert client.get('/api/projects').json()[0]['card'] == p['card']
 
 
+def test_delete_project(client, tmp_path):
+    deleted = client.post('/api/projects', json={'name': '待删除'}).json()
+    kept = client.post('/api/projects', json={'name': '保留'}).json()
+    url = f"/api/projects/{deleted['id']}"
+    assert client.delete(url).status_code == 200
+    assert client.get(url + '/export').status_code == 404
+    assert client.delete(url).status_code == 404
+    restarted = TestClient(create_app(Path(__file__).resolve().parents[1] / 'data', tmp_path))
+    assert [p['id'] for p in restarted.get('/api/projects').json()] == [kept['id']]
+    assert client.delete(f"/api/projects/{kept['id']}").status_code == 200
+    assert client.get('/api/projects').json() == []
+
+
 def test_local_security(client):
     assert client.post('/api/projects', json={}, headers={'Origin': 'https://evil.example'}).status_code == 403
     assert client.get('/', headers={'Host': 'evil.example'}).status_code == 403
@@ -151,9 +164,11 @@ def test_browser_research_flow(tmp_path):
             page.locator('#manualIntro').fill('家族经营灵田')
             page.locator('#manual').click()
             page.get_by_role('button', name='03 / 比较').click()
+            page.locator('[data-study-question="3"]').click()
             page.locator('[data-note="核心设定"]').fill('我的素材优势')
             page.get_by_role('button', name='04 / 决定').click()
             page.locator('[data-card="差异点"]').fill('把农学经验写进去')
+            page.locator('.decision-group > summary').filter(has_text='留下决定与下一步').click()
             page.locator('[data-card="决定"]').select_option('调整')
             page.locator('#save').click()
             page.wait_for_function("document.querySelector('#message').textContent === '已保存到本机'")
@@ -161,6 +176,7 @@ def test_browser_research_flow(tmp_path):
             page.locator('#enter-research').click()
             page.locator('[data-project]').first.click()
             page.get_by_role('button', name='03 / 比较').click()
+            page.locator('[data-study-question="3"]').click()
             assert page.locator('[data-note="核心设定"]').input_value() == '我的素材优势'
             page.get_by_role('button', name='04 / 决定').click()
             assert page.locator('[data-card="差异点"]').input_value() == '把农学经验写进去'
@@ -176,6 +192,158 @@ def test_browser_research_flow(tmp_path):
             assert page.locator('#editor details.book').count() == 2
             assert not errors
             page.screenshot(path=str(shots / 'editorial-mobile.png'), full_page=True)
+            browser.close()
+    finally:
+        server.should_exit = True
+        thread.join(timeout=10)
+        sock.close()
+
+
+def test_browser_progressive_research_preserves_notes(tmp_path):
+    import socket
+    import threading
+    import time
+    import uvicorn
+    from playwright.sync_api import expect, sync_playwright
+
+    app = create_app(Path(__file__).resolve().parents[1] / 'data', tmp_path)
+    client = TestClient(app)
+    project = client.post('/api/projects', json={
+        'name': '已有研究',
+        'references': [
+            {'title': '家族灵田', 'intro': '家族共同经营灵田',
+             'evidence': {'阅读期待': '共同经营'}, 'notes': {'阅读期待': '已有阅读笔记'}},
+            {'title': '边城药铺', 'intro': '主角在边城经营药铺',
+             'notes': {'核心设定': '已有第二本笔记'}},
+        ],
+        'card': {'差异点': '保留的选题判断'},
+    }).json()
+    sock = socket.socket()
+    sock.bind(('127.0.0.1', 0))
+    base = f'http://127.0.0.1:{sock.getsockname()[1]}'
+    server = uvicorn.Server(uvicorn.Config(app, log_level='error'))
+    thread = threading.Thread(target=lambda: server.run(sockets=[sock]), daemon=True)
+    thread.start()
+    try:
+        for _ in range(100):
+            if server.started:
+                break
+            time.sleep(.05)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            page = browser.new_page(viewport={'width': 375, 'height': 812}, reduced_motion='reduce')
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(base)
+            page.locator('#enter-research').click()
+            page.locator(f'[data-project="{project["id"]}"]').click()
+            page.get_by_role('button', name='03 / 比较').click()
+            first_note = page.locator('[data-ref="0"][data-note="阅读期待"]')
+            expect(first_note).to_be_visible()
+            expect(first_note).to_have_value('已有阅读笔记')
+            expect(page.locator('.comparison-fields:visible textarea')).to_have_count(2)
+            expect(page.locator('.comparison-fields:visible [data-evidence]')).to_have_value('共同经营')
+
+            # Failed writes must keep the current question and its unsaved draft visible.
+            first_note.fill('刚修改的阅读笔记')
+            save_url = base + f'/api/projects/{project["id"]}'
+            def reject_save(route):
+                route.fulfill(status=503, content_type='application/json',
+                              body=json.dumps({'detail': '测试：保存失败'}, ensure_ascii=False))
+            page.route(save_url, reject_save)
+            page.locator('[data-study-question="3"]').click()
+            expect(page.locator('#message')).to_have_text('测试：保存失败')
+            expect(first_note).to_be_visible()
+            expect(first_note).to_have_value('刚修改的阅读笔记')
+            expect(page.locator('[data-study-question="0"]')).to_have_attribute('aria-current', 'step')
+            with page.expect_response(save_url) as failed_navigation:
+                page.get_by_role('button', name='04 / 决定').click()
+            assert failed_navigation.value.status == 503
+            expect(page.locator('#chapter-2')).to_be_visible()
+            page.unroute(save_url, reject_save)
+
+            page.locator('[data-study-question="3"]').click()
+            first_core = page.locator('[data-ref="0"][data-note="核心设定"]')
+            expect(first_core).to_be_visible()
+            first_core.fill('第一本的核心设定')
+            page.locator('[data-study-book="1"]').click()
+            second_core = page.locator('[data-ref="1"][data-note="核心设定"]')
+            expect(second_core).to_have_value('已有第二本笔记')
+            second_core.fill('第二本修改后的笔记')
+            page.locator('[data-comparison-overview]').click()
+            overview = page.locator('.comparison-overview')
+            expect(overview).to_be_visible()
+            expect(page.locator('[data-comparison-overview]')).to_be_focused()
+            expect(overview).to_contain_text('刚修改的阅读笔记')
+            expect(overview).to_contain_text('第一本的核心设定')
+            expect(overview).to_contain_text('第二本修改后的笔记')
+            expect(overview.locator('input,textarea,select')).to_have_count(0)
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            page.locator('[data-comparison-overview]').click()
+            expect(second_core).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+            shots = Path(__file__).resolve().parents[1] / 'private' / 'previews'
+            shots.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(shots / 'guided-comparison-mobile.png'), full_page=True)
+            page.set_viewport_size({'width': 1440, 'height': 1000})
+            page.screenshot(path=str(shots / 'guided-comparison-desktop.png'), full_page=True)
+            page.set_viewport_size({'width': 375, 'height': 812})
+
+            # A chapter change persists all books, including fields currently hidden.
+            page.get_by_role('button', name='04 / 决定').click()
+            expect(page.locator('[data-card="差异点"]')).to_have_value('保留的选题判断')
+            page.locator('.decision-group > summary').filter(has_text='留下决定与下一步').click()
+            page.locator('[data-card="下一步验证任务"]').fill('阅读前三章后再比较')
+            page.get_by_role('button', name='03 / 比较').click()
+            expect(page.locator('#chapter-2')).to_be_visible()
+            saved = client.get('/api/projects').json()[0]
+            assert saved['references'][0]['notes']['阅读期待'] == '刚修改的阅读笔记'
+            assert saved['references'][0]['notes']['核心设定'] == '第一本的核心设定'
+            assert saved['references'][1]['notes']['核心设定'] == '第二本修改后的笔记'
+            assert saved['references'][0]['evidence']['阅读期待'] == '共同经营'
+            assert saved['card']['下一步验证任务'] == '阅读前三章后再比较'
+            page.reload()
+            page.locator('#enter-research').click()
+            page.locator(f'[data-project="{project["id"]}"]').click()
+            page.get_by_role('button', name='03 / 比较').click()
+            expect(page.locator('[data-ref="0"][data-note="阅读期待"]')).to_have_value('刚修改的阅读笔记')
+            page.locator('[data-study-question="3"]').click()
+            page.locator('[data-study-book="1"]').click()
+            expect(page.locator('[data-ref="1"][data-note="核心设定"]')).to_have_value('第二本修改后的笔记')
+
+            # Removing the first reference must not overwrite the next book's indexed fields.
+            page.locator('[data-study-book="0"]').click()
+            expect(page.locator('[data-study-book="0"]')).to_have_attribute('aria-pressed', 'true')
+            page.locator('details.book').filter(has=page.locator('[data-remove="0"]')).locator('summary').click()
+            page.locator('[data-remove="0"]').click()
+            expect(page.locator('[data-study-book]')).to_have_count(1)
+            expect(page.locator('[data-study-book="0"]')).to_have_text('边城药铺')
+            expect(page.locator('[data-ref="0"][data-note="核心设定"]')).to_have_value('第二本修改后的笔记')
+            remaining = client.get('/api/projects').json()[0]['references']
+            assert len(remaining) == 1
+            assert remaining[0]['title'] == '边城药铺'
+            assert remaining[0]['notes']['核心设定'] == '第二本修改后的笔记'
+
+            # An empty study remains navigable without inventing evidence or requiring all steps.
+            page.locator('#new').click()
+            page.get_by_role('button', name='03 / 比较').click()
+            expect(page.locator('.comparison-empty')).to_be_visible()
+            page.get_by_role('button', name='去寻找对标作品 →', exact=True).click()
+            expect(page.locator('#chapter-1')).to_be_visible()
+            page.locator('#query').fill('修仙 家族 种田')
+            page.locator('#search').click()
+            page.locator('[data-add="0"]').wait_for(state='visible')
+            result_count = page.locator('#results .book').count()
+            assert result_count >= 2
+            page.locator('[data-add="0"]').click()
+            expect(page.locator('[data-add="0"]')).to_be_disabled()
+            expect(page.locator('#query')).to_have_value('修仙 家族 种田')
+            expect(page.locator('#results .book')).to_have_count(result_count)
+            page.locator('[data-add="1"]').click()
+            expect(page.locator('[data-add="1"]')).to_be_disabled()
+            expect(page.locator('.selected-books')).to_contain_text('已选 2 本')
+            expect(page.locator('#results .book')).to_have_count(result_count)
+            assert not errors
             browser.close()
     finally:
         server.should_exit = True
