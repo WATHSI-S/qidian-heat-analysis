@@ -162,6 +162,17 @@ def test_browser_research_flow(tmp_path):
             page.get_by_text('手动加入榜单外作品').click()
             page.locator('#manualTitle').fill('人工对标')
             page.locator('#manualIntro').fill('家族经营灵田')
+            # Navigate immediately while the new reference is still being saved.
+            page.evaluate("""() => {
+                const fetch = window.fetch;
+                window.fetch = async (...args) => {
+                    if (args[1]?.method === 'PUT') {
+                        window.fetch = fetch;
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                    }
+                    return fetch(...args);
+                };
+            }""")
             page.locator('#manual').click()
             page.get_by_role('button', name='03 / 比较').click()
             page.locator('[data-study-question="3"]').click()

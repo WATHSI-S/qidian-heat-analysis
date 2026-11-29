@@ -1,6 +1,7 @@
 import {setupComparison} from './comparison.js';
 
 const positions = new Map();
+let activeChapterNavigation;
 let audio;
 let sound = localStorage.getItem('editorial-sound') === 'on';
 const questions = ['这一次，你想写怎样的故事？','哪些作品值得放到你的桌上？','一次研究一本作品。','把研究收拢成自己的方向。'];
@@ -73,12 +74,16 @@ export function editorial(project,save){
    progress.textContent='第 '+(step+1)+' 步 / 共 4 步 · 可跳过，随时返回修改';
    back.hidden=step===0;back.textContent=['','← 返回构思','← 返回对标','← 返回比较'][step];next.textContent=destinations[step];
  };
+ activeChapterNavigation={projectId:project.id,showStep(i){
+     if(!nav.isConnected)return;
+     step=i;positions.set(project.id,step);
+     if(i===1){const query=panels[1].querySelector('#query');if(!query.value)query.value=editor.querySelector('[data-field=idea]').value;}
+     show();tone();headings[i].focus({preventScroll:true});nav.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }};
  async function go(i){
    if(busy)return;busy=true;
    const controls=[back,next,...nav.children];controls.forEach(b=>b.disabled=true);
-   try{await save();if(!nav.isConnected)return;step=i;positions.set(project.id,step);
-     if(i===1){const query=panels[1].querySelector('#query');if(!query.value)query.value=editor.querySelector('[data-field=idea]').value;}
-     show();tone();headings[i].focus({preventScroll:true});nav.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+   try{await save();if(activeChapterNavigation.projectId===project.id)activeChapterNavigation.showStep(i);}
    catch(e){document.querySelector('#message').textContent=e.message;}
    finally{busy=false;controls.forEach(b=>b.disabled=false);}
  }
