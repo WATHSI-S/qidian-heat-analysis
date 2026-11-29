@@ -100,12 +100,11 @@ function renderForecastChart(data) {
     yAxis: { type: 'value', ...darkAxis('热度') }, series }, true);
 }
 
-function renderCooccurrenceChart(data) {
+function renderCooccurrenceChart(genreTags) {
   const chart = initChart('research-chart');
   if (!chart) return;
 
-  const gt = data.genre_tags;
-  if (!gt || !gt.cooccurrences || gt.cooccurrences.length === 0) {
+  if (!genreTags.cooccurrences?.length) {
     chart.setOption({
       title: { text: '暂无共现数据', left: 'center', top: 'center', textStyle: { color: DARK_TEXT, fontSize: 14 } }
     }, true);
@@ -116,7 +115,7 @@ function renderCooccurrenceChart(data) {
   const nodeMap = {};
   const edges = [];
 
-  for (const item of gt.cooccurrences.slice(0, 25)) {
+  for (const item of genreTags.cooccurrences.slice(0, 25)) {
     const [t1, t2] = item.tags;
     if (!nodeMap[t1]) nodeMap[t1] = 0;
     if (!nodeMap[t2]) nodeMap[t2] = 0;
@@ -126,8 +125,8 @@ function renderCooccurrenceChart(data) {
   }
 
   // Supplement node values from global tag counts
-  if (gt.global) {
-    for (const tag of gt.global) {
+  if (genreTags.global) {
+    for (const tag of genreTags.global) {
       if (nodeMap[tag.tag] !== undefined) {
         nodeMap[tag.tag] = Math.max(nodeMap[tag.tag], tag.count);
       }
