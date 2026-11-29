@@ -88,7 +88,7 @@ def normalize_snapshot(raw):
     sample = raw.get("source") == "sample" or (
         legacy and week in {"2026-W20", "2026-W21"})
     books, invalid = [], 0
-    seen = set()
+    seen_urls, seen_names, names_without_url = set(), set(), set()
     for item in raw.get("books", []):
         rank = item.get("rank")
         if (not isinstance(rank, int) or isinstance(rank, bool) or rank < 1 or
@@ -97,16 +97,26 @@ def normalize_snapshot(raw):
                 not isinstance(item.get("author"), str) or not item["author"].strip()):
             invalid += 1
             continue
-        key = (*book_key(item), item["rank_type"])
-        if key in seen:
-            invalid += 1
-            continue
-        seen.add(key)
         book = dict(item)
         try:
             book["url"] = book_url(book.get("url"))
         except ValueError:
             book["url"] = None
+        name = (*book_key(book), book["rank_type"])
+        url = book["url"]
+        # Current Qidian URLs identify individual listings, including namesakes.
+        if url and not legacy and not sample:
+            key = (book["rank_type"], url)
+            if key in seen_urls or name in names_without_url:
+                invalid += 1
+                continue
+            seen_urls.add(key)
+        else:
+            if name in seen_names:
+                invalid += 1
+                continue
+            names_without_url.add(name)
+        seen_names.add(name)
         books.append(book)
     ranks = {}
     for rt in RANK_LABELS:
