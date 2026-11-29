@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { esc, bookLink, safeBookURL, markdownHTML, initChart, chartCount, disposeCharts, fetchJSON, loadAnalysisFile } from '../docs/js/shared.js';
+import { researchRenderers } from '../docs/js/research.js';
 
 test('failed JSON requests can be retried', async () => {
   const original = globalThis.fetch;
@@ -87,4 +88,23 @@ test('independent consumers share one JSON request', async () => {
     assert.equal(requests, 1);
     assert.deepEqual(a, b);
   } finally { globalThis.fetch = original; }
+});
+
+test('genre chart renders weekly tag pairs and shows an empty state for an empty week', () => {
+  let option;
+  const chart = { setOption: value => { option = value; }, isDisposed: () => false, dispose() {} };
+  globalThis.document = { getElementById: () => ({}) };
+  globalThis.echarts = { getInstanceByDom: () => chart };
+  try {
+    researchRenderers.genre_tags({ cooccurrences: [{ tags: ['穿越', '系统'], count: 35 }] });
+    assert.deepEqual(option.series[0].links, [{ source: '穿越', target: '系统', value: 35 }]);
+    assert.deepEqual(option.series[0].data.map(node => node.name), ['穿越', '系统']);
+
+    researchRenderers.genre_tags({ cooccurrences: [] });
+    assert.equal(option.title.text, '暂无共现数据');
+  } finally {
+    disposeCharts();
+    delete globalThis.document;
+    delete globalThis.echarts;
+  }
 });
