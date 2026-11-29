@@ -6,16 +6,17 @@
       "title": "神宠供应商",
       "author": "轻泉流响",
       "genre_tags": [
-        "末世",
-        "异兽",
-        "种田"
+        "轻小说",
+        "海洋",
+        "变异生物"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "其他",
       "world_keywords": [
         "海洋纪元",
         "变异海兽",
-        "巨型鲸鱼"
+        "战船",
+        "海盗"
       ],
       "category": "轻小说"
     },
@@ -24,15 +25,16 @@
       "author": "季越人",
       "genre_tags": [
         "仙侠",
-        "家族",
-        "凡人流"
+        "修仙",
+        "家族"
       ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "传承/老爷爷",
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "其他",
       "world_keywords": [
         "修仙世界",
         "铜镜",
-        "村落"
+        "村落",
+        "大黎山"
       ],
       "category": "仙侠"
     },
@@ -45,7 +47,8 @@
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "太阳消失"
+        "太阳消失",
+        "黑暗"
       ],
       "category": "玄幻"
     },
@@ -54,17 +57,34 @@
       "author": "爱潜水的乌贼",
       "genre_tags": [
         "玄幻",
-        "悬疑",
-        "蒸汽朋克"
+        "蒸汽朋克",
+        "克苏鲁"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "其他",
       "world_keywords": [
         "蒸汽与机械",
         "非凡",
-        "迷雾"
+        "历史迷雾"
       ],
       "category": "玄幻"
+    },
+    {
+      "title": "魔门败类",
+      "author": "惊涛骇浪",
+      "genre_tags": [
+        "仙侠",
+        "魔门"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "其他",
+      "world_keywords": [
+        "魔门",
+        "功德珠",
+        "道门",
+        "佛门"
+      ],
+      "category": "仙侠"
     },
     {
       "title": "无人死寂",
@@ -78,7 +98,8 @@
       "world_keywords": [
         "死寂",
         "天命定数",
-        "劫难"
+        "劫难",
+        "宿慧"
       ],
       "category": "仙侠"
     },
@@ -87,12 +108,13 @@
       "author": "卖报小郎君",
       "genre_tags": [
         "科幻",
-        "悬疑"
+        "灵境"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "灵境"
+        "灵境",
+        "历朝历代"
       ],
       "category": "科幻"
     },
@@ -102,16 +124,34 @@
       "genre_tags": [
         "轻小说",
         "灵气复苏",
-        "灵异"
+        "仙侠"
       ],
       "protagonist_archetype": "普通人生存",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "灵气",
         "道观",
-        "狐仙"
+        "狐仙",
+        "猫"
       ],
       "category": "轻小说"
+    },
+    {
+      "title": "边境皇子，我只想沉迷享乐啊！",
+      "author": "林中小木屋",
+      "genre_tags": [
+        "玄幻",
+        "穿越",
+        "系统流"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "系统",
+      "world_keywords": [
+        "大乾王朝",
+        "边境",
+        "皇子"
+      ],
+      "category": "玄幻"
     },
     {
       "title": "2000我的时代",
@@ -124,7 +164,8 @@
       "golden_finger": "重生知识",
       "world_keywords": [
         "2000年",
-        "都市生活"
+        "读书",
+        "挣钱"
       ],
       "category": "都市"
     },
@@ -133,7 +174,7 @@
       "author": "鹤守月满池",
       "genre_tags": [
         "玄幻",
-        "修炼"
+        "修仙"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
@@ -166,6 +207,7 @@
       "author": "榴弹怕水",
       "genre_tags": [
         "历史",
+        "穿越",
         "权谋"
       ],
       "protagonist_archetype": "穿越者",
@@ -173,7 +215,8 @@
       "world_keywords": [
         "北宋",
         "南宋",
-        "朝堂"
+        "赵构",
+        "建炎"
       ],
       "category": "历史"
     },
@@ -182,15 +225,33 @@
       "author": "嘟嘟雪球来啦",
       "genre_tags": [
         "都市",
-        "悬疑"
+        "犯罪"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "犯罪",
-        "经济"
+        "经济利益",
+        "日本"
       ],
       "category": "都市"
+    },
+    {
+      "title": "全法：收徒培养穆宁雪她变为逆徒",
+      "author": "轻云赤瞳",
+      "genre_tags": [
+        "轻小说",
+        "穿越",
+        "后宫"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "其他",
+      "world_keywords": [
+        "仙界",
+        "转世",
+        "收徒"
+      ],
+      "category": "轻小说"
     },
     {
       "title": "星宫少主加入聊天群",
@@ -198,7 +259,7 @@
       "genre_tags": [
         "诸天无限",
         "穿越",
-        "系统流"
+        "聊天群"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "系统",
@@ -206,7 +267,7 @@
         "凡人修仙",
         "星宫",
         "五行灵体",
-        "聊天群"
+        "元磁神光"
       ],
       "category": "诸天无限"
     },
@@ -216,14 +277,15 @@
       "genre_tags": [
         "都市",
         "灵气复苏",
-        "搞笑"
+        "现代修真"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "现代社会",
+        "妖魔鬼怪",
         "修士",
-        "妖魔鬼怪"
+        "科技"
       ],
       "category": "都市"
     },
@@ -239,7 +301,8 @@
       "golden_finger": "无/未提及",
       "world_keywords": [
         "鬼",
-        "人心"
+        "人心",
+        "捞尸"
       ],
       "category": "都市"
     },
@@ -248,16 +311,36 @@
       "author": "醋六香",
       "genre_tags": [
         "仙侠",
-        "校园"
+        "修仙",
+        "学院"
       ],
-      "protagonist_archetype": "扮猪吃虎",
+      "protagonist_archetype": "天才流",
       "golden_finger": "特殊血脉/体质",
       "world_keywords": [
         "人造灵根",
-        "修仙学院",
+        "炼丹",
+        "职业技术学院",
         "木属性"
       ],
       "category": "仙侠"
+    },
+    {
+      "title": "大明：开局索要皇位，老朱乐疯了",
+      "author": "半夏的虫鸣",
+      "genre_tags": [
+        "历史",
+        "穿越",
+        "系统流"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "系统",
+      "world_keywords": [
+        "大明",
+        "洪武",
+        "皇孙",
+        "奉天殿"
+      ],
+      "category": "历史"
     },
     {
       "title": "从无限泻药开始的恐怖副本",
@@ -265,14 +348,15 @@
       "genre_tags": [
         "轻小说",
         "无限流",
-        "悬疑"
+        "恐怖"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "其他",
       "world_keywords": [
         "恐怖副本",
         "暴风雪山庄",
-        "孤岛"
+        "孤岛",
+        "凶手"
       ],
       "category": "轻小说"
     },
@@ -281,14 +365,14 @@
       "author": "熊狼狗",
       "genre_tags": [
         "仙侠",
-        "凡人流"
+        "修仙"
       ],
       "protagonist_archetype": "废柴逆袭",
-      "golden_finger": "无/未提及",
+      "golden_finger": "其他",
       "world_keywords": [
-        "修仙",
         "报仇",
-        "师尊"
+        "师尊",
+        "强者"
       ],
       "category": "仙侠"
     },
@@ -297,14 +381,16 @@
       "author": "天蚕土豆",
       "genre_tags": [
         "玄幻",
-        "修炼"
+        "修炼",
+        "斗气"
       ],
       "protagonist_archetype": "废柴逆袭",
       "golden_finger": "传承/老爷爷",
       "world_keywords": [
         "斗气",
         "斗者",
-        "斗师"
+        "斗师",
+        "大斗师"
       ],
       "category": "玄幻"
     },
@@ -320,9 +406,28 @@
       "world_keywords": [
         "极光",
         "神迹",
-        "城市"
+        "城市",
+        "灾难"
       ],
       "category": "玄幻"
+    },
+    {
+      "title": "华娱从继承视频网站开始",
+      "author": "阿文从小就很可爱",
+      "genre_tags": [
+        "都市",
+        "重生",
+        "娱乐"
+      ],
+      "protagonist_archetype": "重生复仇",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "2013",
+        "视频网站",
+        "明星老板",
+        "制作人"
+      ],
+      "category": "都市"
     },
     {
       "title": "什么叫悟道型射手啊",
@@ -337,7 +442,8 @@
       "world_keywords": [
         "英雄联盟",
         "电竞",
-        "射手"
+        "射手",
+        "2021"
       ],
       "category": "游戏"
     },
@@ -352,10 +458,10 @@
       "protagonist_archetype": "穿越者",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "城寨",
         "香海",
-        "江湖",
-        "殖民政府"
+        "殖民政府",
+        "城寨",
+        "江湖"
       ],
       "category": "玄幻"
     },
@@ -365,14 +471,15 @@
       "genre_tags": [
         "科幻",
         "悬疑",
-        "无限流"
+        "异度"
       ],
       "protagonist_archetype": "普通人生存",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
-        "异度",
+        "日常之下",
         "门",
-        "日常之外"
+        "异度",
+        "熟悉的世界"
       ],
       "category": "科幻"
     },
@@ -381,8 +488,8 @@
       "author": "穿黄衣的阿肥",
       "genre_tags": [
         "科幻",
-        "悬疑",
-        "克苏鲁"
+        "克苏鲁",
+        "悬疑"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
@@ -394,19 +501,33 @@
       "category": "科幻"
     },
     {
+      "title": "盖世双谐",
+      "author": "三天两觉",
+      "genre_tags": [
+        "武侠"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "江湖",
+        "漂泊"
+      ],
+      "category": "武侠"
+    },
+    {
       "title": "诡秘：星之巨龙",
       "author": "今天想吃红烧肉",
       "genre_tags": [
-        "轻小说",
+        "穿越",
         "同人",
-        "穿越"
+        "奇幻"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "特殊血脉/体质",
       "world_keywords": [
-        "诡秘之主",
-        "星之巨龙",
-        "序列1"
+        "诡秘途径",
+        "序列",
+        "星之巨龙"
       ],
       "category": "轻小说"
     },
@@ -415,27 +536,45 @@
       "author": "辰东",
       "genre_tags": [
         "玄幻",
-        "末世"
+        "末世",
+        "修炼"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "破败",
-        "寂灭",
+        "破败复苏",
+        "枷锁",
         "幽雾"
       ],
       "category": "玄幻"
     },
     {
+      "title": "乐队，还是修罗场？",
+      "author": "北圭山",
+      "genre_tags": [
+        "重生",
+        "校园",
+        "恋爱"
+      ],
+      "protagonist_archetype": "重生复仇",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "平行世界",
+        "乐队",
+        "高中生"
+      ],
+      "category": "轻小说"
+    },
+    {
       "title": "古法同时穿越，战力无限叠加",
       "author": "马佳鹿",
       "genre_tags": [
-        "诸天无限",
         "穿越",
-        "系统流"
+        "诸天无限",
+        "修炼"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "系统",
+      "golden_finger": "其他",
       "world_keywords": [
         "诸天",
         "玄幻世界",
@@ -447,7 +586,7 @@
       "title": "还不起学贷的我只好兼职猎魔",
       "author": "小夕岁",
       "genre_tags": [
-        "轻小说",
+        "穿越",
         "奇幻",
         "蒸汽朋克"
       ],
@@ -455,9 +594,8 @@
       "golden_finger": "无/未提及",
       "world_keywords": [
         "蒸汽超凡",
-        "伦德尼姆",
         "猎魔",
-        "学贷"
+        "大学"
       ],
       "category": "轻小说"
     },
@@ -466,32 +604,49 @@
       "author": "辰东",
       "genre_tags": [
         "仙侠",
-        "修炼"
+        "修炼",
+        "洪荒"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "北斗",
+        "修真",
         "星空",
-        "古路"
+        "秘境"
       ],
       "category": "仙侠"
+    },
+    {
+      "title": "1836：我在大英当文豪",
+      "author": "小颗栗子",
+      "genre_tags": [
+        "历史",
+        "穿越",
+        "文豪"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "大英帝国",
+        "维多利亚时代",
+        "文学"
+      ],
+      "category": "历史"
     },
     {
       "title": "这地下城也太蛆了",
       "author": "炫彩蛇鹫",
       "genre_tags": [
-        "轻小说",
         "穿越",
-        "种田"
+        "地下城经营",
+        "异世界"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "其他",
       "world_keywords": [
         "地下城",
         "魔物",
-        "陷阱",
-        "幕后黑手"
+        "陷阱"
       ],
       "category": "轻小说"
     },
@@ -500,14 +655,14 @@
       "author": "轻语江湖",
       "genre_tags": [
         "重生",
-        "种田",
+        "年代文",
         "美食",
-        "年代文"
+        "种田"
       ],
       "protagonist_archetype": "重生复仇",
       "golden_finger": "重生知识",
       "world_keywords": [
-        "1984年",
+        "1984",
         "川菜馆",
         "物资匮乏"
       ],
@@ -518,15 +673,15 @@
       "author": "王子2326",
       "genre_tags": [
         "校园",
-        "恋爱喜剧",
-        "轻小说"
+        "奇幻",
+        "恋爱"
       ],
       "protagonist_archetype": "其他",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "校园生活",
-        "邪恶组织",
-        "仙人后裔"
+        "法师",
+        "试炼"
       ],
       "category": "轻小说"
     },
@@ -552,17 +707,34 @@
       "author": "卖报小郎君",
       "genre_tags": [
         "仙侠",
-        "悬疑",
-        "权谋"
+        "穿越",
+        "悬疑"
       ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "其他",
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "儒道佛妖",
-        "术士",
+        "术法",
         "打更人"
       ],
       "category": "仙侠"
+    },
+    {
+      "title": "沸腾时代",
+      "author": "瑞根",
+      "genre_tags": [
+        "都市",
+        "年代文",
+        "商战"
+      ],
+      "protagonist_archetype": "普通人生存",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "改革开放",
+        "小人物",
+        "传奇"
+      ],
+      "category": "都市"
     },
     {
       "title": "被龟夺舍？我进化神话巨兽！",
@@ -586,15 +758,15 @@
       "author": "飞天鱼",
       "genre_tags": [
         "玄幻",
-        "修炼"
+        "修炼",
+        "星际"
       ],
       "protagonist_archetype": "其他",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "道城",
         "祖洲",
-        "神仓古泽",
-        "天界"
+        "神仓古泽"
       ],
       "category": "玄幻"
     },
@@ -607,7 +779,7 @@
         "灵异"
       ],
       "protagonist_archetype": "其他",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "浓雾",
         "幽灵船",
@@ -620,31 +792,48 @@
       "author": "杯面21",
       "genre_tags": [
         "穿越",
-        "轻小说",
+        "同人",
         "进化"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "数码宝贝",
         "意志",
-        "心灵升华"
+        "进化"
       ],
       "category": "轻小说"
+    },
+    {
+      "title": "我家客厅刷副本了",
+      "author": "宝月流光",
+      "genre_tags": [
+        "游戏",
+        "无限流",
+        "穿越"
+      ],
+      "protagonist_archetype": "普通人生存",
+      "golden_finger": "其他",
+      "world_keywords": [
+        "副本",
+        "异世界",
+        "客厅"
+      ],
+      "category": "游戏"
     },
     {
       "title": "韩国！原来我也是财阀",
       "author": "无师自渡",
       "genre_tags": [
         "都市",
-        "商战",
-        "重生"
+        "重生",
+        "商战"
       ],
       "protagonist_archetype": "重生复仇",
       "golden_finger": "重生知识",
       "world_keywords": [
         "财阀",
-        "券商",
+        "经济",
         "韩国"
       ],
       "category": "都市"
@@ -661,8 +850,8 @@
       "golden_finger": "重生知识",
       "world_keywords": [
         "高考",
-        "公务员",
-        "高三"
+        "高三",
+        "公务员"
       ],
       "category": "都市"
     },
@@ -691,7 +880,7 @@
         "轻松"
       ],
       "protagonist_archetype": "普通人生存",
-      "golden_finger": "系统",
+      "golden_finger": "其他",
       "world_keywords": [
         "聊天群",
         "仙侠",
@@ -707,8 +896,8 @@
         "修炼",
         "武道"
       ],
-      "protagonist_archetype": "天才流",
-      "golden_finger": "其他",
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "武道",
         "机缘",
@@ -717,19 +906,36 @@
       "category": "玄幻"
     },
     {
+      "title": "大明：犬父无能，必须请太祖出山",
+      "author": "土豆巨能水",
+      "genre_tags": [
+        "历史",
+        "穿越",
+        "权谋"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "大明",
+        "朱高煦",
+        "太祖"
+      ],
+      "category": "历史"
+    },
+    {
       "title": "暮年武圣，从六十岁娶亲开始",
       "author": "四腰酒吧",
       "genre_tags": [
         "穿越",
-        "玄幻",
-        "武道"
+        "武道",
+        "乱世"
       ],
-      "protagonist_archetype": "废柴逆袭",
-      "golden_finger": "其他",
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "武道乱世",
-        "婚书",
-        "六十岁"
+        "六十岁",
+        "婚书"
       ],
       "category": "玄幻"
     },
@@ -751,19 +957,36 @@
       "category": "玄幻"
     },
     {
+      "title": "遮天：我姬皓月，横推诸天",
+      "author": "大脸猫猫虫",
+      "genre_tags": [
+        "穿越",
+        "同人",
+        "诸天无限"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "其他",
+      "world_keywords": [
+        "遮天",
+        "聊天群",
+        "诸天"
+      ],
+      "category": "诸天无限"
+    },
+    {
       "title": "人气至上，老实智斗很枯燥吧！",
       "author": "不要风言乱雨",
       "genre_tags": [
         "校园",
-        "轻小说",
-        "智斗"
+        "智斗",
+        "轻小说"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "实力至上主义学校",
-        "对手",
-        "人气"
+        "人气",
+        "智斗"
       ],
       "category": "轻小说"
     },
@@ -776,12 +999,28 @@
         "悬疑"
       ],
       "protagonist_archetype": "其他",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "霓虹",
-        "钢铁苍穹",
         "数据洪流",
         "科技革命"
+      ],
+      "category": "都市"
+    },
+    {
+      "title": "华娱，我的女友是国民女神",
+      "author": "老面小馒头",
+      "genre_tags": [
+        "重生",
+        "娱乐圈",
+        "都市"
+      ],
+      "protagonist_archetype": "重生复仇",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "华娱",
+        "北电",
+        "2004"
       ],
       "category": "都市"
     },
@@ -796,6 +1035,7 @@
       "protagonist_archetype": "重生复仇",
       "golden_finger": "重生知识",
       "world_keywords": [
+        "现代都市",
         "法律",
         "高考",
         "贸易谈判"
@@ -813,9 +1053,10 @@
       "protagonist_archetype": "普通人生存",
       "golden_finger": "其他",
       "world_keywords": [
-        "羊皮卷",
         "诡异",
-        "黑暗"
+        "羊皮卷",
+        "黑暗",
+        "灵异事件"
       ],
       "category": "悬疑灵异"
     },
@@ -824,16 +1065,17 @@
       "author": "忘语",
       "genre_tags": [
         "仙侠",
-        "修真",
+        "修炼",
         "凡人流"
       ],
       "protagonist_archetype": "普通人生存",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "仙界",
+        "修真",
+        "法则",
         "金仙",
-        "道祖",
-        "法则"
+        "道祖"
       ],
       "category": "仙侠"
     },
@@ -846,13 +1088,32 @@
         "仙侠"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "仙侠世界",
-        "祖国",
+        "穿越",
         "打拼"
       ],
       "category": "科幻"
+    },
+    {
+      "title": "家族修仙：从七彩锦鲤开始",
+      "author": "黔散客",
+      "genre_tags": [
+        "穿越",
+        "仙侠",
+        "家族",
+        "种田"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "特殊血脉/体质",
+      "world_keywords": [
+        "修仙",
+        "家族",
+        "气运",
+        "锦鲤"
+      ],
+      "category": "仙侠"
     },
     {
       "title": "我在大周文武双全",
@@ -866,7 +1127,8 @@
       "golden_finger": "重生知识",
       "world_keywords": [
         "大周",
-        "做官",
+        "朝堂",
+        "官场",
         "治国"
       ],
       "category": "历史"
@@ -877,14 +1139,14 @@
       "genre_tags": [
         "穿越",
         "玄幻",
-        "江湖"
+        "权谋"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "大燕",
-        "市井",
         "江湖",
+        "朝堂",
         "宫闱"
       ],
       "category": "玄幻"
@@ -894,15 +1156,16 @@
       "author": "我吃西红柿",
       "genre_tags": [
         "科幻",
-        "修炼",
-        "星际"
+        "星际",
+        "修炼"
       ],
       "protagonist_archetype": "天才流",
-      "golden_finger": "特殊血脉/体质",
+      "golden_finger": "其他",
       "world_keywords": [
         "星空",
         "星球",
-        "宇宙"
+        "宇宙",
+        "进化"
       ],
       "category": "科幻"
     },
@@ -911,33 +1174,50 @@
       "author": "切开的柠檬",
       "genre_tags": [
         "穿越",
-        "玄幻",
-        "游戏"
+        "游戏",
+        "奇幻"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "系统",
       "world_keywords": [
         "法师世界",
         "进化游戏",
+        "玩家",
         "蓝星"
       ],
       "category": "玄幻"
+    },
+    {
+      "title": "北洋：燃烧的远征",
+      "author": "锦衣南大壮",
+      "genre_tags": [
+        "穿越",
+        "军事",
+        "历史"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "北洋",
+        "远征",
+        "近代"
+      ],
+      "category": "军事"
     },
     {
       "title": "什么叫靠贴牌国货成了东京首富",
       "author": "阳耀日",
       "genre_tags": [
         "都市",
-        "商战",
-        "重生"
+        "商战"
       ],
-      "protagonist_archetype": "重生复仇",
-      "golden_finger": "重生知识",
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "东京",
+        "互联网",
         "贴牌",
-        "国货",
-        "互联网"
+        "国货"
       ],
       "category": "都市"
     },
@@ -952,9 +1232,9 @@
       "protagonist_archetype": "普通人生存",
       "golden_finger": "无/未提及",
       "world_keywords": [
+        "恋爱日常",
         "女仆",
-        "收租",
-        "恋爱日常"
+        "收租"
       ],
       "category": "轻小说"
     },
@@ -963,15 +1243,14 @@
       "author": "卖报小郎君",
       "genre_tags": [
         "仙侠",
-        "权谋",
-        "悬疑"
+        "权谋"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "执棋",
         "朝堂",
-        "封王拜相"
+        "权谋",
+        "仙侠"
       ],
       "category": "仙侠"
     },
@@ -980,15 +1259,14 @@
       "author": "啊欢",
       "genre_tags": [
         "都市",
-        "情感",
-        "商战"
+        "情感"
       ],
       "protagonist_archetype": "普通人生存",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "离婚",
         "债务",
-        "前妻"
+        "都市"
       ],
       "category": "都市"
     },
@@ -997,31 +1275,49 @@
       "author": "30岁高中生",
       "genre_tags": [
         "体育",
-        "系统流",
-        "足球"
+        "系统流"
       ],
-      "protagonist_archetype": "废柴逆袭",
+      "protagonist_archetype": "其他",
       "golden_finger": "系统",
       "world_keywords": [
+        "足球",
         "中超",
-        "欧洲",
-        "足球"
+        "欧洲联赛"
       ],
       "category": "体育"
+    },
+    {
+      "title": "斗罗：丰饶与太阳之神",
+      "author": "风生水起起起起",
+      "genre_tags": [
+        "轻小说",
+        "同人",
+        "修炼"
+      ],
+      "protagonist_archetype": "天才流",
+      "golden_finger": "特殊血脉/体质",
+      "world_keywords": [
+        "斗罗",
+        "武魂",
+        "魂力",
+        "神"
+      ],
+      "category": "轻小说"
     },
     {
       "title": "我被路明妃绑定了",
       "author": "该笔名没被占用",
       "genre_tags": [
         "轻小说",
-        "梦境",
-        "特工"
+        "同人",
+        "系统流"
       ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "其他",
+      "protagonist_archetype": "其他",
+      "golden_finger": "系统",
       "world_keywords": [
         "梦境",
-        "梦魇"
+        "特工",
+        "绑定"
       ],
       "category": "轻小说"
     },
@@ -1038,7 +1334,8 @@
       "world_keywords": [
         "大灾变",
         "神州",
-        "武侯"
+        "武侯",
+        "神通"
       ],
       "category": "都市"
     },
@@ -1046,14 +1343,15 @@
       "title": "北望江山",
       "author": "孤独麦客",
       "genre_tags": [
-        "历史",
         "穿越",
-        "元朝"
+        "历史"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "重生知识",
       "world_keywords": [
-        "元朝末年"
+        "元朝末年",
+        "乱世",
+        "挣扎"
       ],
       "category": "历史"
     },
@@ -1062,14 +1360,16 @@
       "author": "狐尾的笔",
       "genre_tags": [
         "玄幻",
-        "诡异",
-        "修仙"
+        "悬疑",
+        "灵异"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "诡异天道",
-        "仙佛"
+        "诡异",
+        "仙佛",
+        "天道",
+        "迷惘"
       ],
       "category": "玄幻"
     },
@@ -1078,18 +1378,35 @@
       "author": "白虚罗",
       "genre_tags": [
         "玄幻",
-        "妖邪",
-        "鬼神"
+        "灵异"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "关外大地",
+        "关外",
         "五行八门",
-        "四神三妖",
-        "镇山太保"
+        "妖邪",
+        "鬼神",
+        "走阴"
       ],
       "category": "玄幻"
+    },
+    {
+      "title": "离柯南远一点",
+      "author": "无良雪公司",
+      "genre_tags": [
+        "穿越",
+        "同人",
+        "悬疑"
+      ],
+      "protagonist_archetype": "穿越者",
+      "golden_finger": "系统",
+      "world_keywords": [
+        "名侦探柯南",
+        "破案",
+        "游戏"
+      ],
+      "category": "轻小说"
     },
     {
       "title": "人在武当，开局获取顶级被动",
@@ -1102,9 +1419,9 @@
       "golden_finger": "系统",
       "world_keywords": [
         "武当",
-        "少林",
-        "明教",
-        "江湖"
+        "江湖",
+        "门派",
+        "被动技能"
       ],
       "category": "武侠"
     },
@@ -1112,15 +1429,15 @@
       "title": "我的魔法没有上限！",
       "author": "瑟瑟发抖梨花猫",
       "genre_tags": [
-        "奇幻",
         "穿越",
-        "魔法"
+        "奇幻",
+        "系统流"
       ],
       "protagonist_archetype": "穿越者",
       "golden_finger": "系统",
       "world_keywords": [
         "异世界",
-        "魔法师",
+        "魔法",
         "天赋技能"
       ],
       "category": "奇幻"
@@ -1132,11 +1449,12 @@
         "玄幻",
         "修炼"
       ],
-      "protagonist_archetype": "其他",
+      "protagonist_archetype": "天才流",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "诸天星河",
-        "大道"
+        "大道",
+        "九君"
       ],
       "category": "玄幻"
     },
@@ -1146,13 +1464,32 @@
       "genre_tags": [
         "游戏",
         "都市",
-        "商业"
+        "商战"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "系统",
       "world_keywords": [
-        "腾达集团",
-        "游戏公司"
+        "游戏公司",
+        "商业",
+        "腾达集团"
+      ],
+      "category": "游戏"
+    },
+    {
+      "title": "噩梦游戏：打造无敌庇护所",
+      "author": "愤怒的食人鱼",
+      "genre_tags": [
+        "游戏",
+        "末世",
+        "无限流"
+      ],
+      "protagonist_archetype": "普通人生存",
+      "golden_finger": "系统",
+      "world_keywords": [
+        "噩梦世界",
+        "庇护所",
+        "怪物",
+        "规则"
       ],
       "category": "游戏"
     },
@@ -1160,9 +1497,8 @@
       "title": "诸天炼气士",
       "author": "懒鸟",
       "genre_tags": [
-        "玄幻",
         "穿越",
-        "修仙",
+        "仙侠",
         "诸天"
       ],
       "protagonist_archetype": "穿越者",
@@ -1171,7 +1507,7 @@
         "修仙废土",
         "灵根",
         "山门",
-        "诸天"
+        "同门"
       ],
       "category": "玄幻"
     },
@@ -1184,7 +1520,9 @@
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "山海"
+        "山海",
+        "少年",
+        "师"
       ],
       "category": "仙侠"
     },
@@ -1192,15 +1530,31 @@
       "title": "都重生了谁谈恋爱啊",
       "author": "错哪儿了",
       "genre_tags": [
-        "都市",
-        "重生"
+        "重生",
+        "都市"
       ],
       "protagonist_archetype": "重生复仇",
       "golden_finger": "重生知识",
       "world_keywords": [
         "现代都市",
         "买房",
-        "彩礼"
+        "彩礼",
+        "奋斗"
+      ],
+      "category": "都市"
+    },
+    {
+      "title": "半岛：你到底喜欢谁？",
+      "author": "WHHHHHHH",
+      "genre_tags": [
+        "都市",
+        "恋爱"
+      ],
+      "protagonist_archetype": "普通人生存",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "半岛",
+        "娱乐圈"
       ],
       "category": "都市"
     },
@@ -1246,10 +1600,25 @@
       "golden_finger": "系统",
       "world_keywords": [
         "百世书",
-        "吉祥物皇帝",
-        "体验人生"
+        "吉祥物皇帝"
       ],
       "category": "轻小说"
+    },
+    {
+      "title": "知否：家奴不为，小公爷你别怂",
+      "author": "小小兔将军",
+      "genre_tags": [
+        "历史",
+        "同人",
+        "宅斗"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "齐衡",
+        "平宁郡主"
+      ],
+      "category": "历史"
     },
     {
       "title": "神秘复苏，开局收束诸天！",
@@ -1263,8 +1632,8 @@
       "golden_finger": "其他",
       "world_keywords": [
         "神秘复苏",
-        "五浊恶世",
-        "敲门鬼"
+        "敲门鬼",
+        "五浊恶世"
       ],
       "category": "诸天无限"
     },
@@ -1273,8 +1642,7 @@
       "author": "黑山老鬼",
       "genre_tags": [
         "科幻",
-        "灵异",
-        "灵气复苏"
+        "灵异"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
@@ -1304,7 +1672,7 @@
       "author": "姬叉",
       "genre_tags": [
         "仙侠",
-        "修仙"
+        "恋爱"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
@@ -1335,8 +1703,8 @@
       "author": "水花澄",
       "genre_tags": [
         "轻小说",
-        "校园",
-        "恋爱"
+        "恋爱",
+        "校园"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
@@ -1347,20 +1715,36 @@
       "category": "轻小说"
     },
     {
+      "title": "巫师之上",
+      "author": "嘉明的笔",
+      "genre_tags": [
+        "奇幻",
+        "巫师流",
+        "诸天万界"
+      ],
+      "protagonist_archetype": "天才流",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "巫师",
+        "诸神文明",
+        "诸天万界"
+      ],
+      "category": "奇幻"
+    },
+    {
       "title": "火影海贼：没人比我更懂天与暴君",
       "author": "月痴兽的角",
       "genre_tags": [
         "轻小说",
         "同人",
-        "火影",
-        "海贼"
+        "穿越"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "伟大航道",
-        "恶魔果实",
         "忍界",
+        "恶魔果实",
         "血继限界"
       ],
       "category": "轻小说"
@@ -1370,13 +1754,13 @@
       "author": "睡觉会变白",
       "genre_tags": [
         "都市",
-        "年代",
-        "怀旧"
+        "年代文"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "1979年"
+        "1979",
+        "怀旧"
       ],
       "category": "都市"
     },
@@ -1386,12 +1770,12 @@
       "genre_tags": [
         "科幻",
         "游戏",
-        "虚拟现实"
+        "末世"
       ],
       "protagonist_archetype": "普通人生存",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "游戏",
+        "全息游戏",
         "搬砖",
         "007"
       ],
@@ -1416,12 +1800,25 @@
       "category": "科幻"
     },
     {
+      "title": "史莱姆自我修养手册",
+      "author": "碳烤粉色吹风机",
+      "genre_tags": [
+        "奇幻",
+        "异兽"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "史莱姆"
+      ],
+      "category": "奇幻"
+    },
+    {
       "title": "诸天领主：征战万界",
       "author": "忘记穿马甲",
       "genre_tags": [
         "玄幻",
-        "穿越",
-        "诸天",
+        "诸天万界",
         "领主"
       ],
       "protagonist_archetype": "穿越者",
@@ -1439,8 +1836,8 @@
       "author": "言归正传",
       "genre_tags": [
         "仙侠",
-        "重生",
-        "封神"
+        "洪荒",
+        "重生"
       ],
       "protagonist_archetype": "苟道稳健",
       "golden_finger": "重生知识",
@@ -1458,7 +1855,7 @@
         "无敌流"
       ],
       "protagonist_archetype": "无敌流",
-      "golden_finger": "其他",
+      "golden_finger": "无/未提及",
       "world_keywords": [
         "人类幼崽",
         "地表最强生物"
@@ -1466,20 +1863,35 @@
       "category": "轻小说"
     },
     {
+      "title": "开服就死，反派的我疯狂洗白",
+      "author": "乘墨拾金",
+      "genre_tags": [
+        "游戏",
+        "重生",
+        "全息网游"
+      ],
+      "protagonist_archetype": "重生复仇",
+      "golden_finger": "重生知识",
+      "world_keywords": [
+        "全息网游",
+        "镇妖",
+        "反派小boss"
+      ],
+      "category": "游戏"
+    },
+    {
       "title": "美漫：从变种开始崛起",
       "author": "树上金叶子",
       "genre_tags": [
         "轻小说",
         "同人",
-        "漫威",
-        "变种人"
+        "穿越"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "特殊血脉/体质",
+      "golden_finger": "无/未提及",
       "world_keywords": [
-        "漫威宇宙",
+        "漫威",
         "变种人",
-        "布谷鸟三姐妹",
         "超人"
       ],
       "category": "轻小说"
@@ -1489,7 +1901,6 @@
       "author": "齐可休",
       "genre_tags": [
         "仙侠",
-        "穿越",
         "系统流",
         "家族"
       ],
@@ -1497,27 +1908,58 @@
       "golden_finger": "系统",
       "world_keywords": [
         "多子多福",
-        "劫修",
-        "家族仙朝"
+        "家族仙朝",
+        "劫修"
       ],
       "category": "仙侠"
+    },
+    {
+      "title": "挽明天倾",
+      "author": "纯正身份犯",
+      "genre_tags": [
+        "历史",
+        "权谋"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "崇祯",
+        "大明",
+        "南京继位"
+      ],
+      "category": "历史"
     },
     {
       "title": "诡秘：一瓶魔药穿越一个世界",
       "author": "花生同学提不起劲",
       "genre_tags": [
-        "穿越",
         "奇幻",
-        "克苏鲁"
+        "同人",
+        "穿越"
       ],
       "protagonist_archetype": "穿越者",
-      "golden_finger": "系统",
+      "golden_finger": "其他",
       "world_keywords": [
+        "诡秘",
         "极光会",
-        "魔药",
-        "诡秘世界"
+        "魔药"
       ],
       "category": "奇幻"
+    },
+    {
+      "title": "日本战国：功名十字路",
+      "author": "吉良上总介",
+      "genre_tags": [
+        "历史",
+        "战国"
+      ],
+      "protagonist_archetype": "其他",
+      "golden_finger": "无/未提及",
+      "world_keywords": [
+        "日本战国",
+        "山内一丰"
+      ],
+      "category": "历史"
     },
     {
       "title": "都天兵马总司",
@@ -1531,8 +1973,7 @@
       "world_keywords": [
         "天庭",
         "雷火炼度",
-        "都天兵马",
-        "诛邪"
+        "都天兵马"
       ],
       "category": "仙侠"
     },
@@ -1541,14 +1982,13 @@
       "author": "风月",
       "genre_tags": [
         "轻小说",
-        "末世",
-        "异能"
+        "都市异能"
       ],
       "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
-        "世界重建",
         "天选者",
+        "世界重建",
         "超凡力量"
       ],
       "category": "轻小说"
@@ -1558,15 +1998,15 @@
       "author": "坟土荒草",
       "genre_tags": [
         "历史",
-        "穿越",
-        "神话"
+        "神话",
+        "三国"
       ],
-      "protagonist_archetype": "穿越者",
+      "protagonist_archetype": "其他",
       "golden_finger": "无/未提及",
       "world_keywords": [
         "东汉末年",
-        "三国",
-        "神话武将"
+        "吕布",
+        "赵子龙"
       ],
       "category": "历史"
     },
@@ -1583,428 +2023,7 @@
       "world_keywords": [
         "修真",
         "门派",
-        "灵根",
-        "秘境"
-      ],
-      "category": "仙侠"
-    },
-    {
-      "title": "文豪1968：我在法国做党魁",
-      "author": "卡拉马佐夫",
-      "genre_tags": [
-        "历史",
-        "穿越",
-        "政治"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "法国政坛",
-        "作家总统",
-        "1968年"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "万生痴魔",
-      "author": "沙拉古斯",
-      "genre_tags": [
-        "玄幻",
-        "修炼"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "万生有行",
-        "种物化形"
-      ],
-      "category": "玄幻"
-    },
-    {
-      "title": "从今天开始做藩王",
-      "author": "背着家的蜗牛",
-      "genre_tags": [
-        "历史",
-        "穿越",
-        "种田"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "皇子",
-        "封地",
-        "藩王"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "诡武侠：开局擒获女神捕",
-      "author": "剑飞暴雨中",
-      "genre_tags": [
-        "玄幻",
-        "武侠",
-        "悬疑"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "诡谲江湖",
-        "女侠",
-        "魔头"
-      ],
-      "category": "玄幻"
-    },
-    {
-      "title": "万朝之劫",
-      "author": "余弦公式",
-      "genre_tags": [
-        "游戏",
-        "历史",
-        "穿越"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "真实历史游戏",
-        "剧情预知"
-      ],
-      "category": "游戏"
-    },
-    {
-      "title": "尸祸一六四四",
-      "author": "稚嫩小菠萝",
-      "genre_tags": [
-        "历史",
-        "末世",
-        "穿越"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "明末",
-        "崇祯",
-        "尸祸",
-        "开封"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "我，枪神！",
-      "author": "如水意",
-      "genre_tags": [
-        "都市",
-        "军事"
-      ],
-      "protagonist_archetype": "普通人生存",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "俄乌战场",
-        "枪战"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "我真没想重生啊",
-      "author": "柳岸花又明",
-      "genre_tags": [
-        "都市",
-        "重生",
-        "校园"
-      ],
-      "protagonist_archetype": "重生复仇",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "高三",
-        "商业",
-        "都市生活"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "我真是正能量女主播",
-      "author": "狗狗眼男孩",
-      "genre_tags": [
-        "轻小说",
-        "穿越",
-        "直播",
-        "系统流"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "系统",
-      "world_keywords": [
-        "平行世界",
-        "直播",
-        "正能量"
-      ],
-      "category": "轻小说"
-    },
-    {
-      "title": "从广州恒大到巴塞罗那开始",
-      "author": "臊子拌面",
-      "genre_tags": [
-        "体育",
-        "穿越",
-        "足球"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "足球",
-        "广州恒大",
-        "巴塞罗那"
-      ],
-      "category": "体育"
-    },
-    {
-      "title": "希腊：我真不是半神",
-      "author": "炎途过客",
-      "genre_tags": [
-        "奇幻",
-        "穿越",
-        "神话"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "特殊血脉/体质",
-      "world_keywords": [
-        "希腊神话",
-        "半人马",
-        "半神"
-      ],
-      "category": "奇幻"
-    },
-    {
-      "title": "万族之劫",
-      "author": "老鹰吃小鸡",
-      "genre_tags": [
-        "都市",
-        "异能",
-        "修炼"
-      ],
-      "protagonist_archetype": "天才流",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "诸天万族",
-        "高武"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "嘉靖：什么？朕的儿子也修仙？",
-      "author": "奶酪1",
-      "genre_tags": [
-        "历史",
-        "穿越",
-        "修仙"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "明朝",
-        "嘉靖",
-        "朝堂",
-        "修仙"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "重回1949，我有一个装备栏",
-      "author": "辰糖荳",
-      "genre_tags": [
-        "科幻",
-        "穿越",
-        "系统流"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "系统",
-      "world_keywords": [
-        "1949年",
-        "装备栏",
-        "东北"
-      ],
-      "category": "科幻"
-    },
-    {
-      "title": "深空彼岸",
-      "author": "辰东",
-      "genre_tags": [
-        "都市",
-        "科幻",
-        "修炼"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "宇宙",
-        "星系",
-        "文明"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "浊世游戏",
-      "author": "不落鱼",
-      "genre_tags": [
-        "游戏",
-        "穿越",
-        "无限流"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "游戏头盔",
-        "浊世游戏"
-      ],
-      "category": "游戏"
-    },
-    {
-      "title": "我，天仙小姨父，厨神！",
-      "author": "部步高升",
-      "genre_tags": [
-        "都市",
-        "重生",
-        "种田",
-        "系统流"
-      ],
-      "protagonist_archetype": "重生复仇",
-      "golden_finger": "系统",
-      "world_keywords": [
-        "1992年",
-        "美食",
-        "养殖",
-        "奶爸"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "白衣卿相",
-      "author": "王梓钧",
-      "genre_tags": [
-        "历史",
-        "权谋"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "汴梁",
-        "朝堂"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "赤心巡天",
-      "author": "情何以甚",
-      "genre_tags": [
-        "仙侠",
-        "修炼"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "妖族",
-        "龙族",
-        "神道",
-        "飞剑"
-      ],
-      "category": "仙侠"
-    },
-    {
-      "title": "异常病理科",
-      "author": "给您添蘑菇啦",
-      "genre_tags": [
-        "都市",
-        "悬疑",
-        "灵异"
-      ],
-      "protagonist_archetype": "普通人生存",
-      "golden_finger": "其他",
-      "world_keywords": [
-        "大脑替代",
-        "陌生记忆",
-        "病理科"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "殁骨生花",
-      "author": "薄情书生",
-      "genre_tags": [
-        "悬疑",
-        "灵异",
-        "无限流"
-      ],
-      "protagonist_archetype": "普通人生存",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "殁境",
-        "逃生",
-        "诡异"
-      ],
-      "category": "悬疑灵异"
-    },
-    {
-      "title": "万历明君",
-      "author": "鹤招",
-      "genre_tags": [
-        "历史",
-        "权谋",
-        "穿越"
-      ],
-      "protagonist_archetype": "穿越者",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "明朝",
-        "万历",
-        "朝堂",
-        "倭寇"
-      ],
-      "category": "历史"
-    },
-    {
-      "title": "牧神记",
-      "author": "宅猪",
-      "genre_tags": [
-        "玄幻",
-        "修炼"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "大墟",
-        "残老村",
-        "黑暗"
-      ],
-      "category": "玄幻"
-    },
-    {
-      "title": "影史：全球第一",
-      "author": "罪倾卿",
-      "genre_tags": [
-        "都市",
-        "重生",
-        "娱乐"
-      ],
-      "protagonist_archetype": "重生复仇",
-      "golden_finger": "重生知识",
-      "world_keywords": [
-        "1990年",
-        "影帝",
-        "好莱坞"
-      ],
-      "category": "都市"
-    },
-    {
-      "title": "清光宝鉴",
-      "author": "一片苏叶",
-      "genre_tags": [
-        "仙侠",
-        "修炼"
-      ],
-      "protagonist_archetype": "其他",
-      "golden_finger": "无/未提及",
-      "world_keywords": [
-        "修真",
-        "水中月",
-        "镜花"
+        "灵根"
       ],
       "category": "仙侠"
     }
@@ -2013,35 +2032,27 @@
     "top_genre_tags": [
       {
         "tag": "穿越",
-        "count": 35
-      },
-      {
-        "tag": "玄幻",
-        "count": 25
-      },
-      {
-        "tag": "都市",
-        "count": 22
+        "count": 36
       },
       {
         "tag": "仙侠",
+        "count": 21
+      },
+      {
+        "tag": "玄幻",
+        "count": 20
+      },
+      {
+        "tag": "都市",
         "count": 19
       },
       {
         "tag": "修炼",
-        "count": 18
-      },
-      {
-        "tag": "轻小说",
-        "count": 17
-      },
-      {
-        "tag": "悬疑",
         "count": 15
       },
       {
-        "tag": "科幻",
-        "count": 12
+        "tag": "轻小说",
+        "count": 14
       },
       {
         "tag": "历史",
@@ -2052,55 +2063,71 @@
         "count": 11
       },
       {
-        "tag": "系统流",
+        "tag": "科幻",
+        "count": 10
+      },
+      {
+        "tag": "同人",
+        "count": 10
+      },
+      {
+        "tag": "悬疑",
         "count": 9
       },
       {
-        "tag": "末世",
+        "tag": "奇幻",
+        "count": 9
+      },
+      {
+        "tag": "系统流",
         "count": 8
       },
       {
-        "tag": "灵异",
-        "count": 8
+        "tag": "末世",
+        "count": 7
       },
       {
         "tag": "权谋",
         "count": 7
       },
       {
-        "tag": "校园",
-        "count": 6
+        "tag": "灵异",
+        "count": 7
       },
       {
         "tag": "游戏",
+        "count": 7
+      },
+      {
+        "tag": "恋爱",
         "count": 6
       },
       {
-        "tag": "种田",
+        "tag": "校园",
         "count": 5
-      },
-      {
-        "tag": "奇幻",
-        "count": 5
-      },
-      {
-        "tag": "凡人流",
-        "count": 4
-      },
-      {
-        "tag": "无限流",
-        "count": 4
       },
       {
         "tag": "修仙",
         "count": 4
       },
       {
-        "tag": "灵气复苏",
+        "tag": "诸天无限",
+        "count": 4
+      },
+      {
+        "tag": "商战",
+        "count": 4
+      },
+      {
+        "tag": "家族",
         "count": 3
       },
       {
-        "tag": "诸天无限",
+        "tag": "洪荒",
+        "count": 3
+      },
+      {
+        "tag": "无限流",
         "count": 3
       },
       {
@@ -2108,24 +2135,16 @@
         "count": 3
       },
       {
-        "tag": "同人",
-        "count": 3
-      },
-      {
-        "tag": "商战",
-        "count": 3
-      },
-      {
         "tag": "武侠",
         "count": 3
       },
       {
-        "tag": "异能",
+        "tag": "年代文",
         "count": 3
       },
       {
-        "tag": "家族",
-        "count": 2
+        "tag": "星际",
+        "count": 3
       },
       {
         "tag": "蒸汽朋克",
@@ -2135,31 +2154,27 @@
     "archetype_distribution": [
       {
         "type": "其他",
-        "count": 46
+        "count": 47
       },
       {
         "type": "穿越者",
-        "count": 41
+        "count": 40
       },
       {
         "type": "普通人生存",
-        "count": 12
+        "count": 13
       },
       {
         "type": "重生复仇",
         "count": 10
       },
       {
-        "type": "废柴逆袭",
-        "count": 4
-      },
-      {
         "type": "天才流",
-        "count": 4
+        "count": 6
       },
       {
-        "type": "扮猪吃虎",
-        "count": 1
+        "type": "废柴逆袭",
+        "count": 2
       },
       {
         "type": "苟道稳健",
@@ -2173,11 +2188,11 @@
     "golden_finger_distribution": [
       {
         "type": "无/未提及",
-        "count": 51
+        "count": 60
       },
       {
         "type": "其他",
-        "count": 26
+        "count": 20
       },
       {
         "type": "重生知识",
@@ -2185,28 +2200,36 @@
       },
       {
         "type": "系统",
-        "count": 15
+        "count": 14
       },
       {
         "type": "特殊血脉/体质",
-        "count": 7
+        "count": 6
       },
       {
         "type": "传承/老爷爷",
-        "count": 2
+        "count": 1
       }
     ],
     "top_world_keywords": [
       {
-        "keyword": "朝堂",
-        "count": 5
+        "keyword": "江湖",
+        "count": 4
       },
       {
-        "keyword": "江湖",
+        "keyword": "大明",
         "count": 3
       },
       {
-        "keyword": "都市生活",
+        "keyword": "修真",
+        "count": 3
+      },
+      {
+        "keyword": "朝堂",
+        "count": 3
+      },
+      {
+        "keyword": "黑暗",
         "count": 2
       },
       {
@@ -2214,15 +2237,11 @@
         "count": 2
       },
       {
-        "keyword": "聊天群",
+        "keyword": "仙界",
         "count": 2
       },
       {
         "keyword": "鬼",
-        "count": 2
-      },
-      {
-        "keyword": "修仙",
         "count": 2
       },
       {
@@ -2234,11 +2253,27 @@
         "count": 2
       },
       {
+        "keyword": "进化",
+        "count": 2
+      },
+      {
+        "keyword": "异世界",
+        "count": 2
+      },
+      {
         "keyword": "高考",
         "count": 2
       },
       {
-        "keyword": "高三",
+        "keyword": "聊天群",
+        "count": 2
+      },
+      {
+        "keyword": "仙侠",
+        "count": 2
+      },
+      {
+        "keyword": "现代都市",
         "count": 2
       },
       {
@@ -2246,31 +2281,11 @@
         "count": 2
       },
       {
-        "keyword": "黑暗",
-        "count": 2
-      },
-      {
-        "keyword": "宇宙",
-        "count": 2
-      },
-      {
-        "keyword": "足球",
+        "keyword": "门派",
         "count": 2
       },
       {
         "keyword": "灵根",
-        "count": 2
-      },
-      {
-        "keyword": "诡秘世界",
-        "count": 2
-      },
-      {
-        "keyword": "修真",
-        "count": 2
-      },
-      {
-        "keyword": "明朝",
         "count": 2
       },
       {
@@ -2282,7 +2297,11 @@
         "count": 1
       },
       {
-        "keyword": "巨型鲸鱼",
+        "keyword": "战船",
+        "count": 1
+      },
+      {
+        "keyword": "海盗",
         "count": 1
       },
       {
@@ -2298,6 +2317,10 @@
         "count": 1
       },
       {
+        "keyword": "大黎山",
+        "count": 1
+      },
+      {
         "keyword": "太阳消失",
         "count": 1
       },
@@ -2308,42 +2331,36 @@
       {
         "keyword": "非凡",
         "count": 1
-      },
-      {
-        "keyword": "迷雾",
-        "count": 1
-      },
-      {
-        "keyword": "死寂",
-        "count": 1
       }
     ]
   },
   "sample": {
     "method": "round_robin_rank_head",
-    "population": 734,
+    "population": 916,
     "rankings": {
-      "yuepiao": 10,
-      "readindex": 10,
-      "recom": 15,
-      "collect": 29,
-      "signnewbook": 32,
-      "newfans": 19,
+      "yuepiao": 7,
+      "readindex": 7,
+      "recom": 13,
+      "collect": 23,
+      "vipup": 25,
+      "signnewbook": 25,
+      "newfans": 15,
       "hotsales": 5
     },
     "categories": {
-      "轻小说": 18,
+      "轻小说": 21,
       "仙侠": 18,
-      "玄幻": 25,
-      "科幻": 10,
-      "都市": 22,
+      "玄幻": 23,
+      "科幻": 9,
+      "都市": 19,
       "历史": 11,
-      "诸天无限": 3,
-      "游戏": 4,
-      "悬疑灵异": 2,
-      "体育": 2,
-      "武侠": 1,
-      "奇幻": 4
+      "诸天无限": 4,
+      "游戏": 5,
+      "武侠": 2,
+      "悬疑灵异": 1,
+      "军事": 1,
+      "体育": 1,
+      "奇幻": 5
     }
   },
   "schema_version": 2,
@@ -2352,7 +2369,7 @@
     "2026-W48"
   ],
   "method_version": "2.0",
-  "generated_at": "2026-11-29T11:45:00.760728+00:00",
-  "updated_at": "2026-11-29T11:45:00.760728+00:00",
+  "generated_at": "2026-11-29T12:11:05.646253+00:00",
+  "updated_at": "2026-11-29T12:11:05.646253+00:00",
   "status": "ok"
 }

@@ -1,5 +1,5 @@
 {
-  "n_weeks": 0,
+  "n_weeks": 1,
   "week_labels": [
     "2026-W44",
     "2026-W45",
@@ -18,7 +18,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 24.7
         }
       ],
       "forecast": null,
@@ -38,7 +38,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 2.17
         }
       ],
       "forecast": null,
@@ -58,7 +58,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 0.72
         }
       ],
       "forecast": null,
@@ -78,7 +78,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 14.23
         }
       ],
       "forecast": null,
@@ -98,7 +98,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 5.55
         }
       ],
       "forecast": null,
@@ -118,7 +118,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 3.69
         }
       ],
       "forecast": null,
@@ -138,7 +138,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 1.54
         }
       ],
       "forecast": null,
@@ -158,7 +158,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 3.87
         }
       ],
       "forecast": null,
@@ -178,7 +178,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 33.8
         }
       ],
       "forecast": null,
@@ -198,7 +198,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 0.23
         }
       ],
       "forecast": null,
@@ -218,7 +218,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 0.05
         }
       ],
       "forecast": null,
@@ -238,7 +238,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 8.91
         }
       ],
       "forecast": null,
@@ -258,7 +258,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 6.01
         }
       ],
       "forecast": null,
@@ -278,7 +278,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 30.62
         }
       ],
       "forecast": null,
@@ -298,7 +298,7 @@
         },
         {
           "week": "2026-W48",
-          "heat": null
+          "heat": 29.09
         }
       ],
       "forecast": null,
@@ -326,7 +326,7 @@
     "2026-W48"
   ],
   "method_version": "2.0",
-  "generated_at": "2026-11-29T11:44:28.317332+00:00",
-  "updated_at": "2026-11-29T11:44:28.317332+00:00",
+  "generated_at": "2026-11-29T12:10:33.555817+00:00",
+  "updated_at": "2026-11-29T12:10:33.555817+00:00",
   "status": "ok"
 }
