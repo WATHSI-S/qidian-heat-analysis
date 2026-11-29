@@ -13743,34 +13743,6 @@
       "bestRankLabel": "87 收藏榜"
     },
     {
-      "title": "九星霸体诀",
-      "author": "平凡魔术师",
-      "category": "玄幻",
-      "status": "连载",
-      "intro": "是丹帝重生？是融合灵魂？被盗走灵根、灵血、灵骨的三无少年——龙尘，凭借着记忆中的炼丹神术，修行神秘功法九星霸体诀，拨开重...",
-      "url": "https://www.qidian.com/book/1023833607/",
-      "book_id": "1023833607",
-      "rank_type": "vipup",
-      "rank": 152,
-      "score": 0.080333,
-      "ranks": [
-        {
-          "type": "vipup",
-          "rank": 152,
-          "weight": 0.5
-        },
-        {
-          "type": "vipup",
-          "rank": 158,
-          "weight": 0.5
-        }
-      ],
-      "bestRank": 152,
-      "bestRankType": "vipup",
-      "listCount": 2,
-      "bestRankLabel": "152 更新榜"
-    },
-    {
       "title": "死神：我的斩魄刀是万界之门",
       "author": "回去吧你太老了",
       "category": "轻小说",
@@ -23431,6 +23403,29 @@
       "bestRankLabel": "150 更新榜"
     },
     {
+      "title": "九星霸体诀",
+      "author": "平凡魔术师",
+      "category": "玄幻",
+      "status": "连载",
+      "intro": "是丹帝重生？是融合灵魂？被盗走灵根、灵血、灵骨的三无少年——龙尘，凭借着记忆中的炼丹神术，修行神秘功法九星霸体诀，拨开重...",
+      "url": "https://www.qidian.com/book/1023833607/",
+      "book_id": "1023833607",
+      "rank_type": "vipup",
+      "rank": 152,
+      "score": 0.040555,
+      "ranks": [
+        {
+          "type": "vipup",
+          "rank": 152,
+          "weight": 0.5
+        }
+      ],
+      "bestRank": 152,
+      "bestRankType": "vipup",
+      "listCount": 1,
+      "bestRankLabel": "152 更新榜"
+    },
+    {
       "title": "我的美利坚怪谈物语",
       "author": "熬了个袄",
       "category": "都市",
@@ -24493,7 +24488,7 @@
     {
       "name": "玄幻",
       "total": 137,
-      "totalHeat": 33.8,
+      "totalHeat": 33.76,
       "top5": [
         {
           "title": "诡秘之主",
@@ -57102,7 +57097,7 @@
     "2026-W48"
   ],
   "method_version": "2.0",
-  "generated_at": "2026-11-29T12:10:28.721748+00:00",
-  "updated_at": "2026-11-29T12:10:28.721748+00:00",
+  "generated_at": "2026-11-29T13:04:02.952465+00:00",
+  "updated_at": "2026-11-29T13:04:02.952465+00:00",
   "status": "ok"
 }

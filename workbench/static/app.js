@@ -75,7 +75,11 @@ setupSound();
 
 
 
-navigation({save,getProject:()=>project,openProject:async id=>{const ps=await api('/projects');project=ps.find(p=>p.id===id);if(!project)throw Error('选题不存在');await list();render();}});
+async function openProject(id){const ps=await api('/projects');project=ps.find(p=>p.id===id);if(!project)throw Error('选题不存在');await list();render();}
+navigation({save,list,getProject:()=>project,openProject});
 
 setupEntrance();
-await list().catch(e=>message(e.message));
+const linkedProject=new URLSearchParams(location.search).get('project');
+if(linkedProject){
+  try{await openProject(linkedProject);$('#enter-research').click();}catch(e){message(e.message);}
+}else await list().catch(e=>message(e.message));

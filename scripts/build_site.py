@@ -11,11 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scraper"))
 from domain import atomic_json, build_index, load_weeks, validate_week
+from analysis.data_mining import with_calendar_gaps
 from analysis.metrics import build_summary
 from analysis.results import read_result, write_result
 
 PAGES = ("index", "analysis", "trends", "ai-report")
-ASSETS = [*(page + ".html" for page in PAGES), "app.js", "style.css", "js/shared.js", "js/research.js",
+ASSETS = [*(page + ".html" for page in PAGES), "app.js", "style.css", "js/shared.js", "js/research.js", "js/rankings.js",
           "vendor/echarts.min.js", "vendor/ECHARTS-LICENSE.txt", "vendor/ECHARTS-NOTICE.txt"]
 ARTIFACTS = {"summary.json", "keywords.json", "category_keywords.json", "genre_tags.json", "forecast.json",
              "association_rules.json", "clusters.json", "anomalies.json", "llm_insights.json", "weekly_report.json", "agent_insights.json"}
@@ -37,6 +38,12 @@ def verify_site(output, check_hashes=False):
             raise ValueError("Analysis source weeks do not match its target")
     if manifest["artifacts"].get("summary.json", {}).get("week") != latest:
         raise ValueError("Missing latest-week summary")
+    for entry in index["weeks"]:
+        if "summary.json" not in entry["artifacts"]:
+            raise ValueError("Missing weekly summary")
+        for filename in entry["artifacts"]:
+            if filename not in ARTIFACTS or not (output / "data/analysis" / entry["week"] / filename).is_file():
+                raise ValueError("Missing or invalid weekly artifact")
     for file in ASSETS:
         if not (output / file).is_file():
             raise ValueError(f"Missing static asset: {file}")
@@ -78,7 +85,8 @@ def build_site(source=ROOT, output=None, optional=True):
         shutil.copyfile(source / "docs" / file, target)
     # New HTML must not reuse an older deployment's cached styles or scripts.
     for module, dependencies in (("js/research.js", ("js/shared.js",)),
-                                 ("app.js", ("js/shared.js", "js/research.js"))):
+                                 ("js/rankings.js", ("js/shared.js",)),
+                                 ("app.js", ("js/shared.js", "js/research.js", "js/rankings.js"))):
         path = output / module
         script = path.read_text(encoding="utf-8")
         for dependency in dependencies:
@@ -97,22 +105,36 @@ def build_site(source=ROOT, output=None, optional=True):
     data_dir = output / "data"
     for snapshot in weeks:
         atomic_json(data_dir / (snapshot["week"] + ".json"), snapshot)
-    atomic_json(data_dir / "index.json", build_index(data_dir))
     week = weeks[-1]["week"]
+    for index, snapshot in enumerate(weeks):
+        target_week = snapshot["week"]
+        for filename in sorted(ARTIFACTS - {"summary.json", "weekly_report.json"}):
+            result = read_result(source / "data", target_week, filename)
+            if not result or result.get("status") not in ("ok", "partial"):
+                continue
+            if filename == "forecast.json":
+                result = with_calendar_gaps(result)
+            write_result(data_dir, target_week, filename, result, result["source_weeks"])
+        summary = build_summary(data_dir, target_week, history=weeks[:index + 1])
+        # Preserve rank identity and comparison evidence while omitting duplicate descriptions.
+        current_books = {(b["title"], b["author"]) for b in summary["heatScores"]}
+        summary["appearances"] = [b for b in summary["appearances"] if (b["title"], b["author"]) in current_books]
+        fields = ("title", "author", "book_id", "rank_type", "rank", "prevRank", "changeClass", "delta")
+        summary["rankChanges"] = [{key: b[key] for key in fields if key in b} for b in summary["rankChanges"]]
+        (data_dir / "analysis" / target_week / "summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+        if target_week != week and (source / "data/analysis" / target_week / "weekly_report.json").is_file():
+            from analysis.llm_analyzer import run_report
+            run_report(data_dir, target_week, allow_ai=False)
     original_manifest = source / "data/analysis/index.json"
     if original_manifest.exists():
         entries = json.loads(original_manifest.read_text(encoding="utf-8"))["artifacts"]
         for filename, entry in entries.items():
-            result_week = entry.get("week")
             if filename not in ARTIFACTS:
                 continue
-            result = read_result(source / "data", result_week, filename) if result_week and result_week <= week else {}
-            if result:
-                write_result(data_dir, result_week, filename, result, result["source_weeks"])
             if entry.get("attempt_status") in ("error", "unavailable") and entry.get("attempt_week", "") <= week:
                 from analysis.results import record_failure
                 record_failure(data_dir, entry["attempt_week"], filename, entry.get("message"), entry["attempt_status"])
-    build_summary(data_dir, week)
     if optional:
         from analysis.text_mining import run_text_mining
         from analysis.data_mining import run_data_mining
@@ -120,18 +142,13 @@ def build_site(source=ROOT, output=None, optional=True):
         outcomes = run_data_mining(data_dir, week)
         for name, result in outcomes.items():
             logging.info("%s: %s", name, result["status"])
-    if not read_result(data_dir, week, "weekly_report.json"):
-        from analysis.llm_analyzer import run_report
-        run_report(data_dir, week, allow_ai=False)
-    # The dashboard only looks up appearances for current books and needs no
-    # duplicated book descriptions in rank changes. Keep full analysis at source.
-    summary = read_result(data_dir, week, "summary.json")
-    current_books = {(b["title"], b["author"]) for b in summary["heatScores"]}
-    summary["appearances"] = [b for b in summary["appearances"] if (b["title"], b["author"]) in current_books]
-    summary["rankChanges"] = [{key: b[key] for key in ("title", "author", "rank_type", "delta")}
-                              for b in summary["rankChanges"]]
-    (data_dir / "analysis" / week / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    from analysis.llm_analyzer import run_report
+    run_report(data_dir, week, allow_ai=False)
+    index = build_index(data_dir)
+    for entry in index["weeks"]:
+        folder = data_dir / "analysis" / entry["week"]
+        entry["artifacts"] = sorted(name for name in ARTIFACTS if (folder / name).is_file())
+    atomic_json(data_dir / "index.json", index)
     verify_site(output)
     files = {p.relative_to(output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(output.rglob("*")) if p.is_file() and p.name != "deployment-manifest.json"}

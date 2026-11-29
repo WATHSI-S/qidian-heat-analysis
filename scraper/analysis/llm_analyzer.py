@@ -39,22 +39,6 @@ EXTRACTION_PROMPT = """你是一位资深的网文编辑，擅长从小说简介
 以下是书籍列表（书名 + 分类 + 简介）："""
 
 
-REPORT_PROMPT = """你是一位网文行业资深分析师，请根据以下数据分析结果，撰写一份本周网文市场分析报告。
-
-报告要求：
-1. 语言风格：专业但不失文学性，适合网文创作者阅读
-2. 篇幅：800-1200字中文
-3. 结构：
-   - **## 本周概览**：数据概况（分析了多少本书、覆盖多少品类）、样本覆盖与采集限制
-   - **## 题材风向**：热门流派标签排行、简介中的题材分布、值得关注的题材变化
-   - **## 人设与金手指趋势**：主角人设分布、金手指在样本中的分布
-   - **## 创作建议**：基于数据给出2-3条具体的写作方向建议
-
-请使用 Markdown 格式输出，二级标题用 ##，加粗用 **文本**。
-
-以下是分析数据："""
-
-
 def _get_client():
     return AIClient()
 
@@ -178,7 +162,30 @@ def run_llm_analysis(data_dir=None, week_label=None):
         return record_failure(data_dir, week, "llm_insights.json", type(error).__name__, "unavailable" if not os.environ.get("OPENAI_API_KEY") else "error")
 
 
+def _report_examples(books, labels):
+    """Pick contrasting introductions from the same ranking sample used for extraction."""
+    examples = []
+    seen_labels = set()
+    sample = select_sample(books)
+    # Show a named label alongside an unknown one when both are available.
+    priority = {"无/未提及": 0, "其他": 2}
+    sample.sort(key=lambda book: priority.get(labels.get(book_key(book)), 1))
+    for book in sample:
+        intro = (book.get("intro") or "").strip()
+        label = labels.get(book_key(book))
+        if not intro or (labels and (not label or label in seen_labels)):
+            continue
+        quote = intro.splitlines()[0][:80]
+        example = {key: book.get(key) for key in ("title", "author", "book_id", "url", "rank_type", "rank")}
+        examples.append({**example, "quote": quote, "model_label": label})
+        seen_labels.add(label)
+        if len(examples) == 2:
+            break
+    return examples
+
+
 def run_report(data_dir=None, week_label=None, allow_ai=True):
+    """Publish facts from same-week artifacts. The legacy allow_ai argument requires no model call."""
     data_dir = data_dir or DATA_DIR
     snapshot = load_week(data_dir, week_label)
     week = snapshot["week"]
@@ -190,10 +197,55 @@ def run_report(data_dir=None, week_label=None, allow_ai=True):
     if not summary:
         summary = build_summary(data_dir, week)
     categories = summary["catRankings"][:10]
-    markdown = f"## 本周概览\n\n数据周：{week}。独立书目 {summary['n_books']} 本。采集状态：{snapshot['quality']['status']}。\n\n"
-    markdown += "## 题材观察\n\n" + "\n".join(f"- {c['name']}：{c['total']} 本，热度 {c['totalHeat']}。" for c in categories)
-    markdown += "\n\n## 方法与限制\n\n仅代表已采集榜单；缺榜不是零需求。EFS/MGS 是启发式观察分，不能估计写作成功概率。\n\n"
-    faq = [{"q": "本周上榜书籍的整体情况如何？", "a": f"数据周 {week}，{summary['n_books']} 本独立书目；采集状态 {snapshot['quality']['status']}。", "keywords": ["本周", "整体", "书籍"], "source": "summary.json"}]
+    coverage = snapshot["quality"]["rankings"]
+    complete = sum(q["status"] == "complete" for q in coverage.values())
+    overview = (f"{week} 收录 {snapshot['total']} 条榜单记录，按书名和作者合并为 {summary['n_books']} 本。"
+                f"本周完整榜单 {complete}/{len(coverage)} 个。")
+    comparison = summary["comparison"]
+    depths = comparison["depths"]
+    if depths:
+        scope = "、".join(f"{RANK_LABELS[rt]}前 {n} 名" for rt, n in depths.items())
+        period = f"与 {comparison['previous_week']} 比较时，可比范围为{scope}。"
+    elif comparison["previous_week"]:
+        period = f"与 {comparison['previous_week']} 缺少定义一致且共同完整的榜单，本周无法计算周环比。"
+    else:
+        period = "缺少相邻上周快照，本周无法计算周环比。"
+    sections = ["## 本周概览", overview, period, "## 榜单内的分类分布",
+                "\n".join(f"- {c['name']}：{c['total']} 本，综合热度 {c['totalHeat']}。" for c in categories)]
+    if genres:
+        tags = "、".join(f"“{t['tag']}” {t['count']} 本" for t in genres["global"][:5])
+        sections.extend(["## 简介词典命中",
+                         f"本周 {genres['total_books']} 本书中，{genres['books_with_tags']} 本的简介命中至少一个规则标签。"
+                         + (f"命中数靠前的标签有{tags}。同一本书可命中多个标签。" if tags else "")])
+
+    model_books = llm.get("books", [])
+    labels = {book_key(b): b["golden_finger"] for b in model_books}
+    if labels:
+        counts = Counter(labels.values())
+        total = len(labels)
+        archetypes = Counter(b["protagonist_archetype"] for b in model_books)
+        top_roles = "、".join(f"“{role}” {count} 本" for role, count in archetypes.most_common(3))
+        sections.extend(["## 头部样本的模型标注",
+                         f"各榜从头部轮流取样，模型按简介标注了 {total} 本书。人设标签中数量靠前的有{top_roles}。",
+                         f"每本书各标注一种金手指类型，以下比例的分母为这 {total} 本。",
+                         "\n".join(f"- {label}：{count}/{total} 本（{count / total:.1%}）。"
+                                   for label, count in counts.most_common()),
+                         "“无/未提及”合并了两种情况，仅凭这个标签无法区分作品没有金手指，还是简介未提及。"])
+    else:
+        sections.extend(["## 头部样本的模型标注", "当周模型标注不可用。"])
+    examples = _report_examples(snapshot["books"], labels)
+    if examples:
+        sections.append("## 样书与简介摘录")
+        for book in examples:
+            line = (f"《{book['title']}》（{book['author']}），{RANK_LABELS[book['rank_type']]}第 {book['rank']} 名。"
+                    f"简介摘录：“{book['quote']}”")
+            if book["model_label"]:
+                line += f"。模型标签为“{book['model_label']}”。"
+            sections.append(line)
+        sections.extend(["## 细读时可以验证的问题",
+                         "摘录透露了主角面临的处境、目标或能力中的哪些信息？打开作品核对原文，在选题中记下支持你判断的那句话。"])
+    sections.extend(["## 数据范围", "统计范围为所列周的榜单及作品简介。读者偏好、简介转化率与作者成功率需要其他数据验证。"])
+    faq = [{"q": "本周上榜书籍的整体情况如何？", "a": overview + period, "keywords": ["本周", "整体", "书籍"], "source": "summary.json"}]
     if categories:
         top = categories[0]
         faq.append({"q": "本周最热门的品类是什么？", "a": f"在 {week} 已采集的榜单样本中，综合热度最高的分类是 {top['name']}，包含 {top['total']} 本去重书目；这不是全站市场份额。", "keywords": ["热门", "品类", "分类"], "source": "summary.json"})
@@ -206,28 +258,8 @@ def run_report(data_dir=None, week_label=None, allow_ai=True):
     if keywords.get("top"):
         top_words = "、".join(item["token"] for item in keywords["top"][:5])
         faq.append({"q": "本周小说简介有哪些关键词？", "a": f"{week} 去重书目简介的 TF-IDF 关键词包括：{top_words}。这是简介词汇特征，不等于读者偏好调查。", "keywords": ["关键词", "简介", "词汇"], "source": "keywords.json"})
-    model_status = "unavailable"
-    if allow_ai and llm and os.environ.get("OPENAI_API_KEY"):
-        try:
-            evidence = {"week": week, "categories": categories, "quality": snapshot["quality"], "comparison": summary["comparison"],
-                        "keywords": keywords.get("top", [])[:20], "tags": genres.get("global", [])[:20],
-                        "sample": llm["sample"], "aggregations": llm["aggregations"]}
-            client = _get_client()
-            response = client.complete(messages=[{"role": "system", "content": "你为个人创作者解释数据。仅依据给定统计，不编造市场事实或平台偏好；区分观察、推测与通用建议。单周样本不足以推断增长或读者整体偏好。静态建议标注为通用建议。"},
-                                                 {"role": "user", "content": REPORT_PROMPT + json.dumps(evidence, ensure_ascii=False)}], temperature=.3, max_tokens=2048)
-            explanation = response.choices[0].message.content or ""
-            if not explanation.strip():
-                raise ValueError("Empty report")
-            markdown += "## AI 样本解读\n\n" + explanation
-            model_status = "ok"
-        except Exception as error:
-            logger.exception("Optional report interpretation failed")
-            # Preserve the last successfully generated report, including a same-week retry.
-            return record_failure(data_dir, week, "weekly_report.json", type(error).__name__)
-    else:
-        previous = read_result(data_dir, week, "weekly_report.json")
-        if previous.get("model_status") == "ok":
-            return record_failure(data_dir, week, "weekly_report.json", "AI interpretation unavailable", "unavailable")
-        markdown += "AI 解读暂不可用；以上为可复核的确定性统计。"
-    return write_result(data_dir, week, "weekly_report.json", {"markdown": markdown, "faq": faq, "model_status": model_status,
-                        "sample": llm.get("sample"), "status": "ok" if model_status == "ok" else "partial"})
+    sources = [comparison["previous_week"], week] if depths else [week]
+    return write_result(data_dir, week, "weekly_report.json", {
+        "report_format": "evidence-v1", "markdown": "\n\n".join(sections), "faq": faq, "examples": examples,
+        "model_status": "ok" if labels else "unavailable", "n_books": len(labels), "sample": llm.get("sample"),
+        "status": "ok" if labels and genres else "partial"}, sources)

@@ -77,7 +77,8 @@ export function setupComparison(panel, project, save) {
   const source = element('div', 'comparison-source');
   const sourceTitle = element('h4');
   const intro = element('p', 'comparison-intro');
-  source.append(sourceTitle, intro, ...materials);
+  const observation = element('section');
+  source.append(sourceTitle, intro, observation, ...materials);
   materials.forEach(material => {
     material.open = false;
     material.querySelector('summary').textContent = '核对 / 补充作品资料';
@@ -178,6 +179,26 @@ export function setupComparison(panel, project, save) {
     hint.textContent = explanation;
     sourceTitle.textContent = `《${project.references[bookIndex].title}》的简介`;
     intro.textContent = materials[bookIndex].querySelector('[data-prop="intro"]').value || '还没有简介。可展开下方资料，粘贴简介或主动读取公开详情。';
+    const obs = project.references[bookIndex].observation;
+    observation.hidden = !obs;
+    observation.replaceChildren();
+    if (obs) {
+      observation.append(element('h4', '', '入选时的榜单依据 · ' + obs.week));
+      const ranks = obs.ranks.map(r => (r.label || r.type) + '第 ' + r.rank + ' 名');
+      if (obs.rank_type) {
+        const selected = obs.ranks.find(r => r.type === obs.rank_type);
+        observation.append(element('p', '', '从' + (selected?.label || obs.rank_type) + '第 ' + obs.rank + ' 名选入'));
+      }
+      observation.append(element('p', '', ranks.join('、')));
+      if (obs.reason) observation.append(element('p', '', '入选理由：' + obs.reason));
+      if (/^https:\/\/www\.qidian\.com\/book\/\d+\/$/.test(obs.url)) {
+        const link = element('a', '', '打开观察时的作品链接');
+        link.href = obs.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        observation.append(link);
+      }
+    }
     previous.disabled = questionIndex === 0;
     next.textContent = questionIndex === dimensions.length - 1 ? '查看全部笔记 →' : '保存，查看下一个问题 →';
     updateStatus();

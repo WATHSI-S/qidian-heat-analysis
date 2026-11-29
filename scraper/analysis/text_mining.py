@@ -236,22 +236,26 @@ def extract_genre_tags(books: list[dict]) -> dict:
     cat_tag_counter: dict[str, Counter[str]] = defaultdict(Counter)
     cooccur: Counter[tuple[str, str]] = Counter()
     books_with_tags = 0
+    evidence = []
 
     for book in books:
         intro = book.get("intro", "")
         cat = book.get("category", "未知")
-        matched = []
+        matched = {}
         for tag, pattern in GENRE_PATTERNS.items():
-            if pattern.search(intro):
-                matched.append(tag)
+            match = pattern.search(intro)
+            if match:
+                matched[tag] = match.group()
                 tag_counter[tag] += 1
                 cat_tag_counter[cat][tag] += 1
 
         if matched:
             books_with_tags += 1
-            for i in range(len(matched)):
-                for j in range(i + 1, len(matched)):
-                    pair = tuple(sorted([matched[i], matched[j]]))
+            evidence.append({"title": book["title"], "author": book["author"], "category": cat, "matches": matched})
+            tags = list(matched)
+            for i, first in enumerate(tags):
+                for second in tags[i + 1:]:
+                    pair = tuple(sorted([first, second]))
                     cooccur[pair] += 1
 
     # Build per-tag frequency list
@@ -268,6 +272,7 @@ def extract_genre_tags(books: list[dict]) -> dict:
     return {
         "total_books": len(books),
         "books_with_tags": books_with_tags,
+        "evidence": evidence,
         "global": global_tags,
         "by_category": by_category,
         "cooccurrences": cooccurrences,

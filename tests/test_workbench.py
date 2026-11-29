@@ -87,6 +87,55 @@ def test_failed_enrichment_and_ai_do_not_change_notes(client, monkeypatch):
     assert client.get('/api/projects').json()[0]['references'] == p['references']
 
 
+def test_observation_freezes_the_selected_week_and_listing(tmp_path):
+    from domain import atomic_json
+    path = tmp_path / 'data'
+    books = [dict(title='同名作品', author='作者', category='玄幻', intro='甲版',
+                  rank_type='vipup', rank=1, url='https://www.qidian.com/book/1/'),
+             dict(title='同名作品', author='作者', category='玄幻', intro='乙版',
+                  rank_type='vipup', rank=2, url='https://www.qidian.com/book/2/')]
+    for week, rows in [('2026-W45', books), ('2026-W48', books[:1])]:
+        atomic_json(path / (week + '.json'), dict(week=week, source='qidian', books=rows))
+    client = TestClient(create_app(path, tmp_path / 'private'))
+    observation = dict(week='2026-W45', rank_type='vipup', rank=2, book_id='2',
+                       reason='比较两个版本的简介', ranks=[{'type': 'collect', 'rank': 1}])
+    body = dict(title='同名作品', author='作者', observation=observation)
+    created = client.post('/api/projects/from-ranking', json=body)
+    assert created.status_code == 200
+    project = created.json()
+    ref = project['references'][0]
+    assert ref['url'] == ref['observation']['url'] == books[1]['url']
+    assert ref['intro'] == '乙版' and ref['last_week'] == '2026-W45'
+    assert ref['observation']['ranks'] == [{'type': 'vipup', 'rank': 2, 'label': '更新榜'}]
+    assert ref['observation']['reason'] == observation['reason']
+    url = '/api/projects/' + project['id']
+    assert client.post(url + '/from-ranking', json=body).status_code == 409
+    md = client.get(url + '/export?format=md').text
+    assert all(text in md for text in ['2026-W45', '更新榜第 2 名', observation['reason'], books[1]['url']])
+    backup = client.get(url + '/export').json()
+    assert client.post('/api/import', json=backup).json()['references'] == [ref]
+    observation['book_id'] = '1'
+    assert client.post('/api/projects/from-ranking', json=body).status_code == 422
+    assert len(client.get('/api/projects').json()) == 2
+
+
+def test_distinct_listings_count_once_for_heat_and_keep_their_own_rank_changes():
+    from analysis.metrics import compare_categories, heat_scores
+    from domain import normalize_snapshot
+    samples = [
+        dict(title='书', author='作者', rank_type='vipup', rank=2, url='https://www.qidian.com/book/1/'),
+        dict(title='书', author='作者', rank_type='vipup', rank=1, url='https://www.qidian.com/book/2/'),
+    ]
+    book, = heat_scores(samples)
+    assert (book['listCount'], book['score'], book['bestRank'], book['url']) == (1, .5, 1, samples[1]['url'])
+    quality = {'rankings': {'vipup': {'status': 'complete', 'requested': 2}}}
+    old = normalize_snapshot(dict(week='2026-W45', source='qidian', books=samples, quality=quality))
+    new = normalize_snapshot(dict(week='2026-W46', source='qidian', quality=quality,
+                                   books=[dict(b, rank=3-b['rank']) for b in samples]))
+    changes = compare_categories(new, old)[3]
+    assert [(c['prevRank'], c['delta']) for c in changes] == [(2, 1), (1, -1)]
+
+
 def test_detail_parser_does_not_guess_missing_fields():
     parsed = parse_detail('<div class="book-intro"><p>完整简介</p><p>第二段</p></div>')
     assert parsed['intro'] == '完整简介\n第二段'
@@ -196,11 +245,34 @@ def test_browser_research_flow(tmp_path):
             page.locator('#enter-market').click()
             market = page.frame_locator('#market-frame')
             market.locator('tbody [data-book]').first.click()
+            market.get_by_label('入选理由（选填）').fill('比较本书的简介承诺')
             market.get_by_role('button', name='加入选题对标', exact=True).click()
-            market.get_by_role('button', name='去研究这本作品 →').click()
+            market.get_by_role('button', name='去研究这本作品 →').wait_for()
+            page.locator('[data-workspace="research"]').click()
             page.locator('main').wait_for(state='visible')
             page.get_by_role('button', name='03 / 比较').click()
             assert page.locator('#editor details.book').count() == 2
+            page.locator('[data-study-book="1"]').click()
+            page.get_by_text('入选理由：比较本书的简介承诺', exact=True).wait_for()
+            page.reload()
+            page.locator('#enter-research').click()
+            page.locator('[data-project]').first.click()
+            page.get_by_role('button', name='03 / 比较').click()
+            page.locator('[data-study-book="1"]').click()
+            page.get_by_text('入选理由：比较本书的简介承诺', exact=True).wait_for()
+            project = page.request.get(base + '/api/projects').json()[0]
+            obs = project['references'][1]['observation']
+            md = page.request.get(base + '/api/projects/' + project['id'] + '/export?format=md').text()
+            assert obs['week'] in md and obs['ranks'][0]['label'] in md
+            assert obs['reason'] == '比较本书的简介承诺' and obs['reason'] in md
+            page.locator('[data-workspace="market"]').click()
+            market.locator('tbody [data-book]').first.click()
+            market.get_by_label('加入哪个选题').select_option('')
+            market.get_by_role('button', name='加入选题对标', exact=True).click()
+            market.get_by_role('button', name='去研究这本作品 →').click()
+            page.get_by_role('button', name='03 / 比较').click()
+            assert page.locator('#editor details.book').count() == 1
+            page.get_by_text('入选时的榜单依据 · ' + obs['week']).wait_for()
             assert not errors
             page.screenshot(path=str(shots / 'editorial-mobile.png'), full_page=True)
             browser.close()

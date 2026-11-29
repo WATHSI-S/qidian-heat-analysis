@@ -88,15 +88,17 @@ function renderForecastChart(data) {
     (b[1].history.findLast(h => h.heat !== null)?.heat || 0) - (a[1].history.findLast(h => h.heat !== null)?.heat || 0)).slice(0, 8);
   const weeks = data.week_labels;
   const series = [];
+  let hasForecast = false;
   for (const [name, value] of items) {
     series.push({ name, type: 'line', data: value.history.map(h => h.heat), connectNulls: false, symbolSize: 5 });
-    if (value.reason === 'validated' && value.forecast !== null) {
+    if (value.reason === 'validated' && Number.isFinite(value.forecast) && Number.isFinite(value.forecast_w2)) {
+      hasForecast = true;
       series.push({ name: name + '（实验预测）', type: 'line', data: [...Array(weeks.length - 1).fill(null), value.history.at(-1).heat, value.forecast, value.forecast_w2], lineStyle: { type: 'dotted' }, symbol: 'diamond' });
     }
   }
   if (!items.some(([, v]) => v.history.some(h => h.heat !== null))) { emptyChart('research-chart', '历史采集不完整，暂无可展示的同口径序列'); return; }
   chart.setOption({ tooltip: { ...darkTooltip(), trigger: 'axis' }, legend: { type: 'scroll', left: 10, right: 10, bottom: 0, textStyle: { color: DARK_TEXT } }, grid: { left: 15, right: 25, top: 15, bottom: 65, containLabel: true },
-    xAxis: { type: 'category', data: [...weeks, '预测+1周', '预测+2周'], ...darkAxis() },
+    xAxis: { type: 'category', data: hasForecast ? [...weeks, '预测+1周', '预测+2周'] : weeks, ...darkAxis() },
     yAxis: { type: 'value', ...darkAxis('热度') }, series }, true);
 }
 

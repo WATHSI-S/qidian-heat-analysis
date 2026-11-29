@@ -108,3 +108,50 @@ test('genre chart renders weekly tag pairs and shows an empty state for an empty
     delete globalThis.echarts;
   }
 });
+
+test('historical dashboard loads the selected snapshot and never borrows newer analysis', async () => {
+  const { loadDashboard, loadAnalysisFile } = await import('../docs/js/shared.js?archive-test');
+  const original = globalThis.fetch;
+  const index = { weeks: [
+    { week: '2026-W45', file: '2026-W45.json', artifacts: ['summary.json'] },
+    { week: '2026-W48', file: '2026-W48.json', artifacts: ['summary.json', 'llm_insights.json'] },
+  ] };
+  const received = [];
+  globalThis.fetch = async url => {
+    received.push(url);
+    const body = url.endsWith('/data/index.json') ? index : { week: '2026-W45' };
+    return { ok: true, json: async () => body };
+  };
+  try {
+    const data = await loadDashboard('2026-W45');
+    assert.equal(data.snapshot.week, '2026-W45');
+    assert.equal(data.summary.week, '2026-W45');
+    assert.equal(await loadAnalysisFile('llm_insights.json', '2026-W45', true), null);
+    assert.equal(received.length, 3);
+    assert.ok(received.some(url => url.endsWith('/analysis/2026-W45/summary.json')));
+    await assert.rejects(loadDashboard('2026-W46'), /没有收录快照/);
+  } finally { globalThis.fetch = original; }
+});
+
+test('forecast chart leaves gaps visible and omits future labels without validated values', () => {
+  let option;
+  const chart = { setOption: value => { option = value; }, isDisposed: () => false, dispose() {} };
+  globalThis.document = { getElementById: () => ({}) };
+  globalThis.echarts = { getInstanceByDom: () => chart };
+  const weeks = ['2026-W45', '2026-W46', '2026-W47', '2026-W48'];
+  const category = { history: weeks.map((week, i) => ({ week, heat: [5, null, null, 6][i] })),
+    forecast: null, forecast_w2: null, reason: 'insufficient_backtests' };
+  try {
+    researchRenderers.forecast({ week_labels: weeks, categories: { X: category } });
+    assert.deepEqual(option.xAxis.data, weeks);
+    assert.deepEqual(option.series[0].data, [5, null, null, 6]);
+    assert.equal(option.series[0].connectNulls, false);
+    Object.assign(category, { forecast: 7, forecast_w2: 8, reason: 'validated' });
+    researchRenderers.forecast({ week_labels: weeks, categories: { X: category } });
+    assert.deepEqual(option.xAxis.data, [...weeks, '预测+1周', '预测+2周']);
+  } finally {
+    disposeCharts();
+    delete globalThis.document;
+    delete globalThis.echarts;
+  }
+});

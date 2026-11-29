@@ -3,7 +3,7 @@ import json
 import math
 from collections import Counter, defaultdict
 
-from domain import DATA_DIR, RANK_LABELS, RANK_WEIGHTS, adjacent_weeks, book_key, comparable, deduplicate, load_week, load_weeks
+from domain import DATA_DIR, RANK_LABELS, RANK_WEIGHTS, adjacent_weeks, book_key, comparable, deduplicate, load_weeks
 from analysis.results import write_result
 
 
@@ -18,21 +18,22 @@ def rank_quality(rank, depth):
 
 
 def heat_scores(books):
-    scored = {}
+    by_work = defaultdict(dict)
     for b in books:
-        key = book_key(b)
-        if key not in scored:
-            scored[key] = {**b, "score": 0., "ranks": [], "bestRank": b["rank"], "bestRankType": b["rank_type"]}
-        item = scored[key]
-        weight = RANK_WEIGHTS[b["rank_type"]]
-        item["score"] += weight / math.sqrt(b["rank"])
-        item["ranks"].append({"type": b["rank_type"], "rank": b["rank"], "weight": weight})
-        if b["rank"] < item["bestRank"]:
-            item["bestRank"], item["bestRankType"] = b["rank"], b["rank_type"]
-    for b in scored.values():
-        b.update(score=round(b["score"], 6), listCount=len(b["ranks"]),
-                 bestRankLabel=f'{b["bestRank"]} {RANK_LABELS[b["bestRankType"]]}')
-    return sorted(scored.values(), key=lambda b: (-b["score"], b["title"], b["author"]))
+        listings = by_work[book_key(b)]
+        rt = b["rank_type"]
+        if rt not in listings or b["rank"] < listings[rt]["rank"]:
+            listings[rt] = b
+    scored = []
+    for listings in by_work.values():
+        representative = next(iter(listings.values()))
+        best = min(listings.values(), key=lambda b: b["rank"])
+        ranks = [{"type": rt, "rank": b["rank"], "weight": RANK_WEIGHTS[rt]} for rt, b in listings.items()]
+        score = sum(r["weight"] / math.sqrt(r["rank"]) for r in ranks)
+        scored.append({**representative, "score": round(score, 6), "ranks": ranks,
+                       "bestRank": best["rank"], "bestRankType": best["rank_type"], "listCount": len(ranks),
+                       "bestRankLabel": f'{best["rank"]} {RANK_LABELS[best["rank_type"]]}'})
+    return sorted(scored, key=lambda b: (-b["score"], b["title"], b["author"]))
 
 
 def category_totals(books):
@@ -42,6 +43,27 @@ def category_totals(books):
         cat["heat"] += b["score"]
         cat["count"] += 1
     return dict(result)
+
+
+def matched_rankings(old, new):
+    """Match each row within its ranking, with an unambiguous fallback for legacy snapshots."""
+    prior_by_source = {(b["url"], b["rank_type"]): b for b in old if b.get("url")}
+    prior_by_name = defaultdict(list)
+    for b in old:
+        prior_by_name[(*book_key(b), b["rank_type"])].append(b)
+    current_counts = Counter((*book_key(b), b["rank_type"]) for b in new)
+    for b in new:
+        name = (*book_key(b), b["rank_type"])
+        match = prior_by_source.get((b.get("url"), b["rank_type"]))
+        ambiguous = False
+        if not match:
+            legacy = [p for p in prior_by_name[name] if not b.get("url") or not p.get("url")]
+            if legacy:
+                if len(prior_by_name[name]) == current_counts[name] == 1:
+                    match = legacy[0]
+                else:
+                    ambiguous = True
+        yield b, match, ambiguous
 
 
 def compare_categories(current, previous):
@@ -67,12 +89,11 @@ def compare_categories(current, previous):
         momentum[key_string(b)] = {"prevHeatRank": prior[0], "curHeatRank": i + 1,
                                    "heatDelta": prior[0] - i - 1} if prior else {"isNew": True}
     rank_changes = []
-    lookup = {(*book_key(b), b["rank_type"]): b["rank"] for b in old}
-    for b in new:
-        prior = lookup.get((*book_key(b), b["rank_type"]))
+    for b, match, ambiguous in matched_rankings(old, new):
+        prior = match["rank"] if match else None
         delta = prior - b["rank"] if prior is not None else None
         rank_changes.append({**b, "prevRank": prior, "delta": delta, "changeClass":
-                             "new" if delta is None else "up" if delta > 0 else "down" if delta < 0 else "none"})
+                             "unknown" if ambiguous else "new" if delta is None else "up" if delta > 0 else "down" if delta < 0 else "none"})
     changes.sort(key=lambda c: c["cmiNorm"] if c["cmiNorm"] is not None else -101, reverse=True)
     return changes, momentum, depths, rank_changes
 
@@ -113,9 +134,12 @@ def opportunity_metrics(snapshot, cat_momentum):
     return sorted(entries, key=lambda e: -e["entryScore"]), sorted(gaps, key=lambda e: -e["mgs"])
 
 
-def build_summary(data_dir=DATA_DIR, week=None):
-    current = load_week(data_dir, week)
-    history = load_weeks(data_dir, current["week"])
+def build_summary(data_dir=DATA_DIR, week=None, *, history=None):
+    if history is None:
+        history = load_weeks(data_dir, week)
+    if not history or (week and history[-1]["week"] != week):
+        raise ValueError(f"No real snapshot available for {week or 'latest week'}")
+    current = history[-1]
     previous = history[-2] if len(history) > 1 else None
     if previous and not adjacent_weeks(previous["week"], current["week"]):
         previous = None

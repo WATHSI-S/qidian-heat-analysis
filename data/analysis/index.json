@@ -4,7 +4,7 @@
     "summary.json": {
       "attempt_week": "2026-W48",
       "attempt_status": "ok",
-      "attempted_at": "2026-11-29T12:10:28.721748+00:00",
+      "attempted_at": "2026-11-29T13:04:02.952465+00:00",
       "message": null,
       "week": "2026-W48",
       "path": "2026-W48/summary.json",
@@ -31,7 +31,7 @@
     "genre_tags.json": {
       "attempt_week": "2026-W48",
       "attempt_status": "ok",
-      "attempted_at": "2026-11-29T12:10:31.468812+00:00",
+      "attempted_at": "2026-11-29T13:04:39.881732+00:00",
       "message": null,
       "week": "2026-W48",
       "path": "2026-W48/genre_tags.json",
@@ -40,7 +40,7 @@
     "forecast.json": {
       "attempt_week": "2026-W48",
       "attempt_status": "ok",
-      "attempted_at": "2026-11-29T12:10:33.555817+00:00",
+      "attempted_at": "2026-11-29T13:04:40.592467+00:00",
       "message": null,
       "week": "2026-W48",
       "path": "2026-W48/forecast.json",
@@ -85,12 +85,12 @@
     "weekly_report.json": {
       "attempt_week": "2026-W48",
       "attempt_status": "ok",
-      "attempted_at": "2026-11-29T12:11:17.114320+00:00",
+      "attempted_at": "2026-11-29T13:04:03.396885+00:00",
       "message": null,
       "week": "2026-W48",
       "path": "2026-W48/weekly_report.json",
       "status": "ok"
     }
   },
-  "updated_at": "2026-11-29T12:11:17.115241+00:00"
+  "updated_at": "2026-11-29T13:04:40.601466+00:00"
 }

@@ -69,10 +69,17 @@ export const loadWeekData = file => fetchJSON(new URL(file, DATA_BASE));
 export async function loadAnalysisFile(filename, week, allowStale = false, required = false) {
   try {
     const index = await loadIndex();
-    const target = week || index.weeks.at(-1)?.week;
+    const latest = index.weeks.at(-1)?.week;
+    const target = week || latest;
+    if (target !== latest) {
+      const selected = index.weeks.find(entry => entry.week === target);
+      if (!selected?.artifacts?.includes(filename)) return null;
+      const result = await fetchJSON(new URL('analysis/' + target + '/' + filename, DATA_BASE));
+      return result.week === target ? { ...result, stale: false } : null;
+    }
     const manifest = await fetchJSON(new URL('analysis/index.json', DATA_BASE));
     const entry = manifest.artifacts[filename];
-    if (!entry?.path || (!allowStale && entry.week !== target)) return null;
+    if (!entry?.path || entry.week > target || (!allowStale && entry.week !== target)) return null;
     const result = await fetchJSON(new URL('analysis/' + entry.path, DATA_BASE));
     if (result.week !== entry.week) return null;
     return { ...result, stale: result.week !== target, attempt_status: entry.attempt_status, attempt_week: entry.attempt_week };
@@ -81,12 +88,12 @@ export async function loadAnalysisFile(filename, week, allowStale = false, requi
     return null;
   }
 }
-export async function loadDashboard() {
+export async function loadDashboard(week) {
   const index = await loadIndex();
-  const latest = index.weeks.at(-1);
-  if (!latest) throw new Error('暂无真实采集数据');
-  const [snapshot, summary] = await Promise.all([loadWeekData(latest.file), loadAnalysisFile('summary.json', latest.week, false, true)]);
-  if (!summary) throw new Error('本周汇总与数据周不匹配，请检查发布产物');
+  const selected = week ? index.weeks.find(entry => entry.week === week) : index.weeks.at(-1);
+  if (!selected) throw new Error(week ? '所选周没有收录快照' : '暂无真实采集数据');
+  const [snapshot, summary] = await Promise.all([loadWeekData(selected.file), loadAnalysisFile('summary.json', selected.week, false, true)]);
+  if (!summary || snapshot.week !== selected.week) throw new Error('所选周的快照与汇总不匹配，请检查发布产物');
   Object.assign(RANK_LABELS, index.rank_labels || {});
   return { index, snapshot, summary };
 }

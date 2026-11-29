@@ -154,14 +154,37 @@ def test_deterministic_report_without_api(tmp_path, monkeypatch):
     assert any("通用建议" in item["a"] for item in report["faq"])
 
 
-def test_report_timeout_preserves_success(tmp_path, monkeypatch):
-    store(tmp_path, snapshot())
+def test_report_regenerates_legacy_prose_from_same_week_evidence(tmp_path, monkeypatch):
+    raw = snapshot(depth=2)
+    store(tmp_path, raw)
     monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-used")
-    write_result(tmp_path, "2026-W26", "llm_insights.json", {"sample": {}, "aggregations": {}})
+    first, second = select_sample(raw["books"])
+    write_result(tmp_path, "2026-W26", "llm_insights.json",
+                 {"books": [{**insight(first), "golden_finger": "无/未提及"}, insight(second)]})
+    write_result(tmp_path, "2026-W26", "genre_tags.json",
+                 {"global": [{"tag": "修炼", "count": 1}], "total_books": 2, "books_with_tags": 1})
     write_result(tmp_path, "2026-W26", "weekly_report.json", {"markdown": "Previous success", "model_status": "ok"})
-    with patch("analysis.llm_analyzer._get_client", side_effect=TimeoutError()):
-        assert run_report(tmp_path)["status"] == "error"
-    assert read_result(tmp_path, "2026-W26", "weekly_report.json")["markdown"] == "Previous success"
+    with patch("analysis.llm_analyzer._get_client", side_effect=AssertionError("Report must run offline")):
+        report = run_report(tmp_path)
+    assert report["status"] == "ok"
+    assert report["markdown"] == run_report(tmp_path, allow_ai=False)["markdown"]
+    assert "Previous success" not in report["markdown"]
+    assert "无/未提及：1/2 本（50.0%）" in report["markdown"]
+    assert "2 本书中，1 本的简介命中" in report["markdown"]
+    assert "本周无法计算周环比" in report["markdown"]
+    assert report["source_weeks"] == ["2026-W26"]
+    assert [(b["title"], b["rank_type"], b["quote"], b["url"]) for b in report["examples"]] == [
+        (b["title"], b["rank_type"], b["intro"], b["url"]) for b in (first, second)]
+
+
+def test_history_report_uses_own_week_labels_and_comparison(tmp_path):
+    for week in ("2026-W25", "2026-W26", "2026-W28"):
+        store(tmp_path, snapshot(week, depth=2))
+    write_result(tmp_path, "2026-W28", "llm_insights.json", {"books": [insight(snapshot()["books"][0])]})
+    report = run_report(tmp_path, "2026-W26")
+    assert report["source_weeks"] == ["2026-W25", "2026-W26"]
+    assert "月票榜前 2 名" in report["markdown"]
+    assert "当周模型标注不可用" in report["markdown"]
 
 
 def test_agent_context_blocks_future_and_uses_requested_week(tmp_path):
@@ -205,6 +228,22 @@ def test_anomalies_do_not_pool_different_rankings(tmp_path):
             b["rank"] = 5 - b["rank"]
     store(tmp_path, raw)
     assert detect_anomalies(tmp_path)["anomalies"] == []
+
+
+def test_anomalies_follow_source_listings_even_when_names_match(tmp_path):
+    for week in ("2026-W25", "2026-W26"):
+        raw = snapshot(week, depth=18)
+        for book in raw["books"]:
+            if book["rank_type"] == "vipup" and book["rank"] in (1, 18):
+                book["title"] = "同名条目"
+                if week == "2026-W26":
+                    book["rank"] = 19 - book["rank"]
+        store(tmp_path, raw)
+    changes = {r["url"]: (r["prevRank"], r["delta"]) for r in build_summary(tmp_path)["rankChanges"]
+               if r["rank_type"] == "vipup" and r["title"] == "同名条目"}
+    anomalies = detect_anomalies(tmp_path)["anomalies"]
+    assert len(anomalies) == 2
+    assert {a["url"]: (a["prev_rank"], a["delta"]) for a in anomalies} == changes
 
 
 def test_text_analysis_uses_one_target_week_and_fits_once(tmp_path, monkeypatch):

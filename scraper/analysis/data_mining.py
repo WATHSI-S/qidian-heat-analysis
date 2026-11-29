@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean, pstdev
 
 from domain import DATA_DIR, RANK_LABELS, adjacent_weeks, book_key, comparable, load_week, load_weeks
-from analysis.metrics import category_totals, rank_quality
+from analysis.metrics import category_totals, matched_rankings, rank_quality
 from analysis.results import record_failure, write_result
 
 logger = logging.getLogger(__name__)
@@ -50,6 +50,24 @@ def forecast_series(values, predict=None):
             "reason": "validated" if validated else "baseline_not_beaten"}
 
 
+def with_calendar_gaps(result):
+    """Align stored observations with each ISO week, including weeks with no snapshot."""
+    labels = result["week_labels"]
+    if not labels:
+        return result
+    first, last = (date.fromisocalendar(int(w[:4]), int(w[-2:]), 1) for w in (labels[0], labels[-1]))
+    calendar = []
+    while first <= last:
+        year, week, _ = first.isocalendar()
+        calendar.append(f"{year:04}-W{week:02}")
+        first += timedelta(weeks=1)
+    for category in result["categories"].values():
+        observed = {row["week"]: row["heat"] for row in category["history"]}
+        category["history"] = [{"week": week, "heat": observed.get(week)} for week in calendar]
+    result["week_labels"] = calendar
+    return result
+
+
 def forecast_categories(data_dir=DATA_DIR, week_label=None):
     current = load_week(data_dir, week_label)
     weeks = load_weeks(data_dir, current["week"])
@@ -67,17 +85,17 @@ def forecast_categories(data_dir=DATA_DIR, week_label=None):
     complete.reverse()
     eligible = [w for w in weeks if w["quality"]["status"] == "complete"]
     depths = {rt: min(w["quality"]["rankings"][rt]["depth"] for w in eligible) for rt in RANK_TYPES} if eligible else {}
-    totals = [category_totals([b for b in w["books"] if b["rank"] <= depths[b["rank_type"]]]) for w in complete]
+    totals = {w["week"]: category_totals([b for b in w["books"] if b["rank"] <= depths[b["rank_type"]]]) for w in eligible}
     cats = sorted({b.get("category") or "未知" for w in weeks for b in w["books"]})
     result = {"n_weeks": len(complete), "week_labels": [w["week"] for w in weeks], "categories": {},
               "comparison_depths": depths, "experimental": True}
     for cat in cats:
-        history = [{"week": w["week"], "heat": round(category_totals([b for b in w["books"] if b["rank"] <= depths[b["rank_type"]]]).get(cat, {}).get("heat", 0.), 2)
-                    if w["quality"]["status"] == "complete" else None} for w in weeks]
-        series = [t.get(cat, {}).get("heat", 0.) for t in totals]
+        history = [{"week": w["week"], "heat": round(totals[w["week"]].get(cat, {}).get("heat", 0.), 2)
+                    if w["week"] in totals else None} for w in weeks]
+        series = [totals[w["week"]].get(cat, {}).get("heat", 0.) for w in complete]
         output = forecast_series(series)
         result["categories"][cat] = {"history": history, **output}
-    return write_result(data_dir, current["week"], "forecast.json", result, [w["week"] for w in weeks])
+    return write_result(data_dir, current["week"], "forecast.json", with_calendar_gaps(result), [w["week"] for w in weeks])
 
 
 def mine_association_rules(data_dir=DATA_DIR, week_label=None):
@@ -193,12 +211,12 @@ def detect_anomalies(data_dir=DATA_DIR, week_label=None):
     if len(history) < 2 or not adjacent_weeks(history[-2]["week"], current["week"]):
         return write_result(data_dir, current["week"], "anomalies.json", result)
     old, new, depths = comparable(history[-2], current)
-    lookup = {(*book_key(b), b["rank_type"]): b["rank"] for b in old}
     groups = defaultdict(list)
-    for b in new:
-        prior = lookup.get((*book_key(b), b["rank_type"]))
-        if prior is not None:
-            groups[(b["rank_type"], b.get("category") or "未知")].append({**b, "prev_rank": prior, "cur_rank": b["rank"], "delta": prior - b["rank"]})
+    for b, match, _ in matched_rankings(old, new):
+        category = b.get("category") or "未知"
+        if match and (match.get("category") or "未知") == category:
+            prior = match["rank"]
+            groups[(b["rank_type"], category)].append({**b, "prev_rank": prior, "cur_rank": b["rank"], "delta": prior - b["rank"]})
     for entries in groups.values():
         deltas = [e["delta"] for e in entries]
         if len(deltas) < 5 or pstdev(deltas) < .5:
