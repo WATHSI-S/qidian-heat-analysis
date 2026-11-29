@@ -27,6 +27,25 @@ def test_empty_and_wrong_week(tmp_path):
         module.finalize(candidate(['yuepiao']),candidate(['signnewbook'],'2026-W43'),tmp_path)
 
 
+def test_complete_ranking_distinguishes_editions_and_rejects_repeated_ids(tmp_path):
+    raw = candidate(['vipup'])
+    first = raw['books'][0]
+    second = {**first, 'url': 'https://www.qidian.com/book/2/', 'rank': 2}
+    raw['books'].append(second)
+    raw['quality']['rankings']['vipup']['requested'] = 2
+    assert module.finalize(raw, data_dir=tmp_path) == 'partial'
+    assert normalize_snapshot(raw)['quality']['rankings']['vipup']['actual'] == 2
+
+    second.update(url=first['url'], title='改名后的同一本书')
+    assert module.finalize(raw, data_dir=tmp_path) == 'not_published'
+    assert normalize_snapshot(raw)['quality']['invalid_records'] == 1
+
+    for linked, unlinked in ((first, second), (second, first)):
+        linked.update(url='https://www.qidian.com/book/1/', title='同一本')
+        unlinked.update(url=None, title='同一本')
+        assert normalize_snapshot(raw)['quality']['invalid_records'] == 1
+
+
 def test_definition_change_excludes_only_changed_ranking():
     before=normalize_snapshot(candidate(['yuepiao','signnewbook']))
     after=normalize_snapshot(candidate(['yuepiao','signnewbook']))

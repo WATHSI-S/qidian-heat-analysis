@@ -41,6 +41,32 @@ def test_book_link_not_category_link():
     assert book["book_id"] == "1"
 
 
+def test_unlinked_author_and_distinct_ids_for_same_work_name():
+    rows = []
+    for rank, book_id in enumerate(("1023833607", "1003438700"), 1):
+        rows.append(f'<li data-rid="{rank}"><span class="rank-tag">{rank}</span>'
+                    f'<h2><a href="/book/{book_id}/">九星霸体诀</a></h2>'
+                    '<p class="author"><img/><span>平凡魔术师</span><em>|</em>'
+                    '<a href="/xuanhuan">玄幻</a><i>·</i><a class="go-sub-type">异世大陆</a>'
+                    '<em>|</em><span>连载</span></p></li>')
+    result, _ = crawl(["".join(rows)], 2)
+    assert result["status"] == "complete"
+    assert [(b["book_id"], b["author"], b["category"], b["status"]) for b in result["books"]] == [
+        ("1023833607", "平凡魔术师", "玄幻", "连载"), ("1003438700", "平凡魔术师", "玄幻", "连载")]
+
+
+def test_missing_author_does_not_use_category():
+    html = item(1).replace('<a class="name">Author</a>', '<em>|</em>')
+    assert rankings._parse_book_item(BeautifulSoup(html, "lxml").li, "yuepiao") is None
+
+
+def test_same_id_on_next_page_is_rejected_even_if_title_changes():
+    first = "".join(item(n) for n in range(1, 21)) + '<a class="lbf-pagination-next" href="/rank/yuepiao/page2/">Next</a>'
+    second = item(21).replace("/book/21/", "/book/1/")
+    result, _ = crawl([first, second], 21)
+    assert (result["status"], result["reason"], result["actual"]) == ("partial", "duplicate_book", 20)
+
+
 def test_tenth_page_is_visited_and_context_is_closed():
     pages = ["<ul>" + "".join(item(n) for n in range(p * 20 + 1, p * 20 + 21)) + f'</ul><a class="lbf-pagination-next" href="/rank/yuepiao/page{p+2}/">Next</a>' for p in range(10)]
     result, page = crawl(pages)
@@ -52,7 +78,7 @@ def test_tenth_page_is_visited_and_context_is_closed():
 
 def test_duplicate_page_is_partial():
     page_html = "<ul>" + "".join(item(n) for n in range(1, 21)) + '</ul><a class="lbf-pagination-next" href="/rank/yuepiao/page2/">Next</a>'
-    result, _ = crawl([page_html] * 6)
+    result, _ = crawl([page_html, page_html.replace("Book ", "Renamed ")])
     assert result["status"] == "partial"
     assert result["actual"] == 20
     assert result["reason"] == "duplicate_or_invalid_page"

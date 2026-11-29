@@ -16,7 +16,7 @@ from typing import Optional
 
 from bs4 import BeautifulSoup, Tag
 from playwright.async_api import async_playwright, Browser, Page
-from domain import RANK_LABELS, book_key, book_url
+from domain import RANK_LABELS, book_url
 
 logger = logging.getLogger(__name__)
 
@@ -71,26 +71,28 @@ def _parse_book_item(el: Tag, rank_type: str) -> Optional[dict]:
         if not title or not href:
             return None
 
-        # Author — <a class="name"> inside <p class="author">
-        author_tag = (
-            el.select_one("a.name")
-            or el.select_one("p.author a.name")
-            or el.select_one("a.author")
-            or el.select_one("[class*='author'] a")
-        )
+        author_p = el.select_one("p.author")
+        author_tag = el.select_one("a.name, a.author, [class*='author'] a[href*='/author/']")
+        if not author_tag and author_p:
+            # Unlinked authors occupy the span before the first field separator.
+            separator = author_p.find("em", recursive=False)
+            preceding = separator.find_previous_sibling() if separator else None
+            if preceding and preceding.name == "span":
+                author_tag = preceding
+        elif not author_tag:
+            author_tag = el.select_one("[class*='author'] a")
         author = _text(author_tag)
 
         # Category — <a> after the first <em> inside <p class="author">
         # Structure: <a class="name">AUTHOR</a><em>|</em><a>CATEGORY</a><i>·</i>...
         cat_tag = None
-        author_p = el.select_one("p.author")
         if author_p:
             cat_links = author_p.select("a")
             for a in cat_links:
                 category_href = a.get("href", "")
                 cls = a.get("class", [])
                 # Skip the author link and sub-category link
-                if "name" not in cls and "go-sub-type" not in cls and "/author/" not in category_href:
+                if a is not author_tag and "name" not in cls and "go-sub-type" not in cls and "/author/" not in category_href:
                     cat_tag = a
                     break
         category = _text(cat_tag)
@@ -99,8 +101,9 @@ def _parse_book_item(el: Tag, rank_type: str) -> Optional[dict]:
         status = ""
         intro = ""
         if author_p:
-            status_span = author_p.select_one("span")
-            status = _text(status_span)
+            status_span = author_p.select_one("span:last-of-type")
+            if status_span is not author_tag:
+                status = _text(status_span)
 
         # Intro
         intro_tag = el.select_one("p.intro") or el.select_one(".intro") or el.select_one("[class*='desc']")
@@ -204,14 +207,14 @@ async def _scrape_rank_page(browser: Browser, rank_type: str, max_books: int = M
                 book["rank"] = int(rank)
                 if book["rank"] <= max_books:
                     parsed.append(book)
-            fingerprint = tuple(book_key(book) for book in parsed)
+            fingerprint = tuple(book["book_id"] for book in parsed)
             if fingerprint in pages:
                 raise CollectionError("duplicate_or_invalid_page")
             pages.add(fingerprint)
-            for book in parsed:
-                if book_key(book) in seen:
+            for book_id in fingerprint:
+                if book_id in seen:
                     raise CollectionError("duplicate_book")
-                seen.add(book_key(book))
+                seen.add(book_id)
             records.extend(parsed)
             if [b["rank"] for b in records] != list(range(1, len(records) + 1)):
                 raise CollectionError("rank_gaps")
