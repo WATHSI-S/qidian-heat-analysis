@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
