@@ -1,0 +1,13 @@
+{
+  "anomalies": [],
+  "n_anomalies": 0,
+  "schema_version": 2,
+  "week": "2026-W48",
+  "source_weeks": [
+    "2026-W48"
+  ],
+  "method_version": "2.0",
+  "generated_at": "2026-11-29T11:44:30.433061+00:00",
+  "updated_at": "2026-11-29T11:44:30.433061+00:00",
+  "status": "ok"
+}
