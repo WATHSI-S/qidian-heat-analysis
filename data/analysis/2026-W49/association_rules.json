@@ -1,0 +1,150 @@
+{
+  "rules": [
+    {
+      "antecedent": "hotsales",
+      "consequent": "yuepiao",
+      "support": 0.159,
+      "confidence": 0.73,
+      "lift": 3.3507
+    },
+    {
+      "antecedent": "recom",
+      "consequent": "yuepiao",
+      "support": 0.159,
+      "confidence": 0.73,
+      "lift": 3.3507
+    },
+    {
+      "antecedent": "yuepiao",
+      "consequent": "hotsales",
+      "support": 0.159,
+      "confidence": 0.73,
+      "lift": 3.3507
+    },
+    {
+      "antecedent": "yuepiao",
+      "consequent": "recom",
+      "support": 0.159,
+      "confidence": 0.73,
+      "lift": 3.3507
+    },
+    {
+      "antecedent": "hotsales",
+      "consequent": "readindex",
+      "support": 0.158,
+      "confidence": 0.725,
+      "lift": 3.3277
+    },
+    {
+      "antecedent": "readindex",
+      "consequent": "hotsales",
+      "support": 0.158,
+      "confidence": 0.725,
+      "lift": 3.3277
+    },
+    {
+      "antecedent": "readindex",
+      "consequent": "yuepiao",
+      "support": 0.146,
+      "confidence": 0.67,
+      "lift": 3.0753
+    },
+    {
+      "antecedent": "yuepiao",
+      "consequent": "readindex",
+      "support": 0.146,
+      "confidence": 0.67,
+      "lift": 3.0753
+    },
+    {
+      "antecedent": "hotsales",
+      "consequent": "recom",
+      "support": 0.1362,
+      "confidence": 0.625,
+      "lift": 2.8687
+    },
+    {
+      "antecedent": "recom",
+      "consequent": "hotsales",
+      "support": 0.1362,
+      "confidence": 0.625,
+      "lift": 2.8687
+    },
+    {
+      "antecedent": "newfans",
+      "consequent": "readindex",
+      "support": 0.1351,
+      "confidence": 0.62,
+      "lift": 2.8458
+    },
+    {
+      "antecedent": "readindex",
+      "consequent": "newfans",
+      "support": 0.1351,
+      "confidence": 0.62,
+      "lift": 2.8458
+    },
+    {
+      "antecedent": "hotsales",
+      "consequent": "newfans",
+      "support": 0.1275,
+      "confidence": 0.585,
+      "lift": 2.6851
+    },
+    {
+      "antecedent": "newfans",
+      "consequent": "hotsales",
+      "support": 0.1275,
+      "confidence": 0.585,
+      "lift": 2.6851
+    },
+    {
+      "antecedent": "readindex",
+      "consequent": "recom",
+      "support": 0.1264,
+      "confidence": 0.58,
+      "lift": 2.6622
+    },
+    {
+      "antecedent": "recom",
+      "consequent": "readindex",
+      "support": 0.1264,
+      "confidence": 0.58,
+      "lift": 2.6622
+    },
+    {
+      "antecedent": "newfans",
+      "consequent": "yuepiao",
+      "support": 0.1122,
+      "confidence": 0.515,
+      "lift": 2.3638
+    },
+    {
+      "antecedent": "yuepiao",
+      "consequent": "newfans",
+      "support": 0.1122,
+      "confidence": 0.515,
+      "lift": 2.3638
+    }
+  ],
+  "n_transactions": 918,
+  "rank_types": [
+    "collect",
+    "hotsales",
+    "newfans",
+    "readindex",
+    "recom",
+    "signnewbook",
+    "vipup",
+    "yuepiao"
+  ],
+  "schema_version": 2,
+  "week": "2026-W49",
+  "source_weeks": [
+    "2026-W49"
+  ],
+  "method_version": "2.0",
+  "generated_at": "2026-11-30T06:28:26.095328+00:00",
+  "updated_at": "2026-11-30T06:28:26.095328+00:00",
+  "status": "ok"
+}
