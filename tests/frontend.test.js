@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { esc, bookLink, safeBookURL, markdownHTML, initChart, chartCount, disposeCharts, fetchJSON, loadAnalysisFile } from '../docs/js/shared.js';
 import { researchRenderers } from '../docs/js/research.js';
+import { csvEscape, toCSV, buildSnapshotRankingRows, buildWeeklySummaryCSV, buildDatasetNotesMarkdown, exportAllWeeksCSV } from '../docs/js/export.js';
 
 test('failed JSON requests can be retried', async () => {
   const original = globalThis.fetch;
@@ -154,4 +155,68 @@ test('forecast chart leaves gaps visible and omits future labels without validat
     delete globalThis.document;
     delete globalThis.echarts;
   }
+});
+
+test('dataset export helpers produce Excel-friendly UTF-8 BOM CSV and markdown notes', async () => {
+  assert.equal(csvEscape('普通'), '普通');
+  assert.equal(csvEscape('含,逗号"引号"\n换行'), '"含,逗号""引号""\n换行"');
+
+  const csv = toCSV(['书名', '简介'], [['测试', '甲,乙']]);
+  assert.ok(csv.startsWith('\uFEFF'));
+  assert.equal(csv, '\uFEFF书名,简介\r\n测试,"甲,乙"\r\n');
+
+  const snapshot = {
+    week: '2026-W48',
+    scraped_at: '2026-11-29T12:00:00Z',
+    books: [
+      { rank_type: 'hotsales', rank: 1, title: '书乙', author: '作者乙', category: '仙侠', status: '连载', url: 'https://www.qidian.com/book/222/' },
+      { rank_type: 'yuepiao', rank: 1, title: '书甲', author: '作者甲', category: '玄幻', status: '完本', book_id: '111', url: 'https://www.qidian.com/book/111/', intro: '简介' },
+    ],
+  };
+  const rows = buildSnapshotRankingRows(snapshot);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0][2], 'yuepiao');
+  assert.equal(rows[0][9], '111');
+  assert.equal(rows[1][9], '222');
+
+  const index = {
+    unique_titles: 2,
+    unique_authors: 2,
+    rank_labels: { yuepiao: '月票榜', hotsales: '畅销榜' },
+    weeks: [{
+      week: '2026-W48',
+      file: '2026-W48.json',
+      total: 2,
+      scraped_at: '2026-11-29T12:00:00Z',
+      quality: {
+        status: 'complete',
+        invalid_records: 0,
+        invalid_urls: 0,
+        rankings: {
+          yuepiao: { status: 'complete', actual: 1 },
+          hotsales: { status: 'complete', actual: 1 },
+        },
+      },
+    }],
+  };
+  const summaryCsv = buildWeeklySummaryCSV(index);
+  assert.ok(summaryCsv.startsWith('\uFEFF'));
+  assert.ok(summaryCsv.includes('2026-W48'));
+  assert.ok(summaryCsv.includes('yuepiao_status'));
+
+  const notes = buildDatasetNotesMarkdown(index, snapshot);
+  assert.ok(notes.includes('2026-W48'));
+  assert.ok(notes.includes('字段字典'));
+
+  const progress = [];
+  const merged = await exportAllWeeksCSV(
+    index,
+    async file => { assert.equal(file, '2026-W48.json'); return snapshot; },
+    (done, total) => progress.push([done, total]),
+  );
+  assert.equal(merged.filename, 'qidian-rankings-2026-W48_to_2026-W48.csv');
+  assert.equal(merged.totalRecords, 2);
+  assert.equal(merged.totalWeeks, 1);
+  assert.deepEqual(progress, [[1, 1]]);
+  assert.ok(merged.content.startsWith('\uFEFF'));
 });

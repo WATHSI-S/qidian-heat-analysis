@@ -19,5 +19,10 @@
 .evidence-list p{margin:6px 0;white-space:pre-wrap}
 mark{background:#e3c68a;color:#251d10}
 #drawerBody details{margin:18px 0}
+.export-group{margin:18px 0;padding-top:12px;border-top:1px solid var(--line)}
+.export-group h3{margin:0 0 10px;font-size:15px;color:var(--gold)}
+.export-actions{display:flex;flex-wrap:wrap;gap:8px}
+.export-actions button{max-width:100%;text-align:left}
+#drawerBody code{background:#29251e;padding:2px 6px;border-radius:4px;font-size:12px;overflow-wrap:anywhere}
 summary{cursor:pointer}
 @media(max-width:600px){#weekSelect{padding:6px 4px;font-size:12px}.toolbar{gap:5px}.toolbar h1{font-size:16px}.examples span{flex-basis:100%}}

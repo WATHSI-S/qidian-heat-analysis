@@ -17,6 +17,14 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scraper'))
 from domain import RANK_LABELS, load_weeks, book_key, book_url, normalize_snapshot, now, validate_week
+from dataset_export import (
+    build_books_csv,
+    build_dataset_json,
+    build_dataset_zip,
+    build_rankings_csv,
+    build_weekly_summary_csv,
+    load_export_weeks,
+)
 
 CARD_FIELDS = ['一句话卖点', '目标读者', '参考点', '差异点', '写作优势', '最大不确定因素', '决定', '下一步验证任务']
 DIMENSIONS = ['阅读期待', '主角目标', '主要阻力', '核心设定', '简介卖点', '保留与改变', '素材优势与疑问']
@@ -345,6 +353,54 @@ def create_app(data_dir=None, private_dir=None, site_dir=None):
             for dim in DIMENSIONS:
                 lines.extend([f'### {dim}', '简介证据：' + ref['evidence'].get(dim, ''), '个人笔记：' + ref['notes'].get(dim, '')])
         return Response('\n'.join(lines), media_type='text/markdown', headers={'Content-Disposition': 'attachment; filename="research.md"'})
+
+    @app.get('/api/dataset/export')
+    def export_dataset(format: str = 'zip', week: str | None = None,
+                       include_raw: bool = True, include_analysis: bool = True):
+        if format not in {'zip', 'csv', 'books_csv', 'summary_csv', 'json'}:
+            raise HTTPException(422, '不支持的导出格式')
+        try:
+            if format == 'zip':
+                payload, meta = build_dataset_zip(
+                    data_dir=data_dir,
+                    week=week,
+                    include_raw=include_raw,
+                    include_analysis=include_analysis,
+                )
+                return Response(
+                    payload,
+                    media_type='application/zip',
+                    headers={'Content-Disposition': f'attachment; filename="{meta["filename"]}"'},
+                )
+            weeks = load_export_weeks(data_dir=data_dir, week=week)
+        except ValueError:
+            raise HTTPException(422, '周次格式无效，应为 YYYY-WNN')
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc))
+        suffix = weeks[0]['week'] if week is not None else f"{weeks[0]['week']}_to_{weeks[-1]['week']}"
+        if format == 'csv':
+            return Response(
+                build_rankings_csv(weeks),
+                media_type='text/csv; charset=utf-8',
+                headers={'Content-Disposition': f'attachment; filename="qidian-rankings-{suffix}.csv"'},
+            )
+        if format == 'books_csv':
+            return Response(
+                build_books_csv(weeks),
+                media_type='text/csv; charset=utf-8',
+                headers={'Content-Disposition': f'attachment; filename="qidian-books-{suffix}.csv"'},
+            )
+        if format == 'summary_csv':
+            return Response(
+                build_weekly_summary_csv(weeks),
+                media_type='text/csv; charset=utf-8',
+                headers={'Content-Disposition': f'attachment; filename="qidian-weekly-summary-{suffix}.csv"'},
+            )
+        return Response(
+            build_dataset_json(weeks),
+            media_type='application/json',
+            headers={'Content-Disposition': f'attachment; filename="qidian-dataset-{suffix}.json"'},
+        )
 
     @app.post('/api/import')
     def import_project(payload: dict):

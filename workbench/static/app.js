@@ -69,6 +69,7 @@ function showSuggestion(){if(!suggestion?.card)return;$('#suggestion').innerHTML
 async function add(b){collect();if(!b.title?.trim())throw Error('请填写书名');if(project.references.length>=5)throw Error('每个项目最多选择 5 本对标');if(project.references.some(r=>r.title===b.title&&r.author===b.author))throw Error('已经选过这本作品');const {matches,score,...ref}=b;project.references.push({...ref,notes:{},evidence:{}});await save();render(true);}
 $('#new').onclick=action(async()=>{if(dirty)await save();project=await api('/projects','POST',{});render();await list();});
 $('#refresh').onclick=action(async()=>{const r=await api('/catalog/refresh','POST');message(`已读取 ${r.books} 本本地书目，个人笔记已保留`);});
+$('#export-dataset').onclick=()=>{message('正在打包导出全量数据集（ZIP）…');location.href='/api/dataset/export?format=zip';};
 $('#import').onchange=action(async()=>{if(dirty)await save();const file=$('#import').files[0];if(file.size>2000000)throw Error('备份文件超过 2MB');project=await api('/import','POST',JSON.parse(await file.text()));render();await list();message('已导入为新项目');});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 setupSound();

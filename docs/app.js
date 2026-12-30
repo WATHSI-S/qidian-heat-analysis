@@ -1,6 +1,7 @@
-import {loadDashboard,loadAnalysisFile,esc,bookKey,bookLink,rankLabel,RANK_LABELS,initChart,disposeChart,darkAxis,darkTooltip,markdownHTML} from './js/shared.js';
+import {loadDashboard,loadAnalysisFile,loadWeekData,esc,bookKey,bookLink,rankLabel,RANK_LABELS,initChart,disposeChart,darkAxis,darkTooltip,markdownHTML} from './js/shared.js';
 import {researchRenderers} from './js/research.js';
 import {bookButton, option, comparisonNote, renderRankings} from './js/rankings.js';
+import {RANKING_HEADERS, toCSV, buildSnapshotRankingRows, buildFilteredRankingCSV, buildWeeklySummaryCSV, buildDatasetNotesMarkdown, exportAllWeeksCSV, downloadText} from './js/export.js';
 window.addEventListener('charts-ready',()=>{if(!data)return;const tab=body.querySelector('[data-research].active')?.dataset.research;if(dialog.open&&tab)research(tab);else if(!dialog.open&&['categories','topics'].includes(view))render();});
 let data,epoch=0,drawerEpoch=0,view='rankings',returnFocus;
 const states={rankings:{mode:'heat',q:'',category:'',page:1,sort:'default',scroll:0},categories:{metric:'heat',scroll:0},topics:{metric:'genres',category:'',scroll:0},report:{scroll:0}};
@@ -179,7 +180,73 @@ function categoryDrawer(name) {
 async function research(tab='association_rules'){openDrawer('研究工具',`<div class="tabs">${Object.entries({association_rules:'榜单关联',clusters:'聚类画像',forecast:'实验预测',genre_tags:'题材共现',authors:'作者统计'}).map(([k,v])=>`<button data-research="${k}" class="${tab===k?'active':''}">${v}</button>`).join('')}</div><p id="researchStatus" class="notice">加载中…</p><div class="chart" id="research-chart"></div>`,true);const token=drawerEpoch;
  if(tab==='authors'){document.querySelector('#researchStatus').textContent='历史累计榜单记录次数；并非作者人数';bar('research-chart',data.summary.authors.map(a=>({name:a.author,value:a.count})),'累计上榜次数');return;}
  const r=await loadAnalysisFile(tab+'.json',data.snapshot.week);if(token!==drawerEpoch||!dialog.open)return;document.querySelector('#researchStatus').textContent=status(r);if(!r){document.querySelector('#research-chart').innerHTML='<p class="empty">本周分析不可用</p>';return;}researchRenderers[tab](r);}
-async function methods(){openDrawer('数据与方法','<p>正在读取分析状态…</p>');const token=drawerEpoch;const results=await Promise.all(['keywords','llm_insights','weekly_report','forecast'].map(k=>loadAnalysisFile(k+'.json',data.snapshot.week,true)));if(token!==drawerEpoch)return;const counts={};data.summary.heatScores.forEach(b=>counts[b.status]=(counts[b.status]||0)+1);body.innerHTML=detail([['数据周',data.snapshot.week],['采集时间',data.snapshot.scraped_at],['历史坏链接',data.snapshot.quality.invalid_urls||0],['累计收录周',data.index.total_weeks]])+`<h3>逐榜质量</h3>${Object.entries(data.snapshot.quality.rankings).map(([k,q])=>`<p>${rankLabel(k)}：${q.status==='complete'?'完整':'不完整'} · ${q.actual} 条 · ${esc(collectionReason(q))} · ${esc(q.collected_at||"历史采集时间未知")}</p>`).join('')}<h3>比较范围</h3><p>${esc(data.summary.comparison.previous_week||'暂无可比周')} · ${esc(Object.entries(data.summary.comparison.depths).map(([rt,n])=>rankLabel(rt)+' Top '+n).join('、'))}</p><h3>状态分布</h3><p>${esc(Object.entries(counts).map(([k,v])=>k+' '+v+' 本').join('、'))}</p><h3>分析来源</h3>${results.map((r,i)=>`<p>${['文本观察','LLM样本','周报','预测'][i]}：${esc(status(r))}${r?.sample?' · '+r.n_books+' 本头部样本':''}</p>`).join('')}<h3>指标解释</h3><p>热度累计各榜权重 / √名次。EFS 综合新书密度、竞争分散度和名次可及性；MGS 加入需求榜和同口径动量。CR3 为分类前三本书的热度占比。以上均为样本观察指标。</p>`;}
+async function methods(){openDrawer('数据与方法','<p>正在读取分析状态…</p>');const token=drawerEpoch;const results=await Promise.all(['keywords','llm_insights','weekly_report','forecast'].map(k=>loadAnalysisFile(k+'.json',data.snapshot.week,true)));if(token!==drawerEpoch)return;const counts={};data.summary.heatScores.forEach(b=>counts[b.status]=(counts[b.status]||0)+1);body.innerHTML=detail([['数据周',data.snapshot.week],['采集时间',data.snapshot.scraped_at],['历史坏链接',data.snapshot.quality.invalid_urls||0],['累计收录周',data.index.total_weeks]])+`<h3>逐榜质量</h3>${Object.entries(data.snapshot.quality.rankings).map(([k,q])=>`<p>${rankLabel(k)}：${q.status==='complete'?'完整':'不完整'} · ${q.actual} 条 · ${esc(collectionReason(q))} · ${esc(q.collected_at||"历史采集时间未知")}</p>`).join('')}<h3>比较范围</h3><p>${esc(data.summary.comparison.previous_week||'暂无可比周')} · ${esc(Object.entries(data.summary.comparison.depths).map(([rt,n])=>rankLabel(rt)+' Top '+n).join('、'))}</p><h3>状态分布</h3><p>${esc(Object.entries(counts).map(([k,v])=>k+' '+v+' 本').join('、'))}</p><h3>分析来源</h3>${results.map((r,i)=>`<p>${['文本观察','LLM样本','周报','预测'][i]}：${esc(status(r))}${r?.sample?' · '+r.n_books+' 本头部样本':''}</p>`).join('')}<h3>指标解释</h3><p>热度累计各榜权重 / √名次。EFS 综合新书密度、竞争分散度和名次可及性；MGS 加入需求榜和同口径动量。CR3 为分类前三本书的热度占比。以上均为样本观察指标。</p><p><button data-drawer="export">前往导出数据集 ↗</button></p>`;}
+function exportDrawer(){
+  const token=drawerEpoch;
+  const weeks=[...(data.index.weeks||[])].sort((a,b)=>a.week.localeCompare(b.week));
+  const first=weeks[0]?.week||'—',last=weeks.at(-1)?.week||'—';
+  const totalRecords=weeks.reduce((sum,w)=>sum+(w.total||0),0);
+  const week=data.snapshot.week;
+  openDrawer('导出数据集',`${detail([
+    ['累计收录周数',`${weeks.length} 周`],
+    ['周次范围',`${first} ~ ${last}`],
+    ['总榜单记录数',`${totalRecords} 条`],
+    ['去重作品数',`${data.index.unique_titles} 部`],
+    ['去重作者数',`${data.index.unique_authors} 位`],
+    ['当前查看周',week],
+  ])}
+  <section class="export-group"><h3>当前周（${esc(week)}）</h3><div class="export-actions">
+    <button id="exportWeekCsv">导出本周完整榜单 (CSV)</button>
+    <button id="exportFilteredCsv">导出当前筛选列表 (CSV)</button>
+    <button id="exportWeekJson">导出本周原始快照 (JSON)</button>
+  </div></section>
+  <section class="export-group"><h3>全量历史数据（论文佐证材料）</h3><div class="export-actions">
+    <button id="exportAllCsv">导出全部 ${weeks.length} 周合并榜单 (CSV)</button>
+    <button id="exportSummaryCsv">导出逐周采集质量汇总表 (CSV)</button>
+    <button id="exportNotesMd">导出数据集说明与字段字典 (MD)</button>
+  </div></section>
+  <p id="exportStatus" class="notice" role="status"></p>
+  <p class="notice">所有 CSV 文件采用 UTF-8 BOM 编码，可直接用 Excel / WPS 打开不乱码。如需含去重作品表、分析结果与 SHA-256 校验清单的完整 ZIP 压缩包，请在选题工作台点击“导出论文数据集 (ZIP)”或本地运行 <code>python scripts/export_dataset.py</code>。</p>`);
+  const setStatus=text=>{const el=body.querySelector('#exportStatus');if(el&&token===drawerEpoch)el.textContent=text;};
+  body.querySelector('#exportWeekCsv').onclick=()=>{
+    const content=toCSV(RANKING_HEADERS,buildSnapshotRankingRows(data.snapshot));
+    downloadText(`qidian-rankings-${week}.csv`,content,'text/csv;charset=utf-8');
+    setStatus(`已导出 ${week} 完整榜单（${data.snapshot.books.length} 条）`);
+  };
+  body.querySelector('#exportFilteredCsv').onclick=()=>{
+    const content=buildFilteredRankingCSV(data,states.rankings);
+    const label=states.rankings.mode==='heat'?'heat':states.rankings.mode;
+    downloadText(`qidian-filtered-${week}-${label}.csv`,content,'text/csv;charset=utf-8');
+    setStatus(`已导出当前筛选列表（${week} / ${label}）`);
+  };
+  body.querySelector('#exportWeekJson').onclick=()=>{
+    downloadText(`${week}.json`,JSON.stringify(data.snapshot,null,2)+'\n','application/json;charset=utf-8');
+    setStatus(`已导出原始快照 ${week}.json`);
+  };
+  body.querySelector('#exportAllCsv').onclick=async e=>{
+    const button=e.currentTarget;
+    button.disabled=true;
+    setStatus(`正在拉取 0 / ${weeks.length} 周…`);
+    try{
+      const result=await exportAllWeeksCSV(data.index,loadWeekData,(done,total)=>setStatus(`正在拉取 ${done} / ${total} 周…`));
+      if(token!==drawerEpoch)return;
+      downloadText(result.filename,result.content,'text/csv;charset=utf-8');
+      setStatus(`已导出全部 ${result.totalWeeks} 周合并榜单（共 ${result.totalRecords} 条记录）`);
+    }catch(error){
+      setStatus('导出失败：'+error.message);
+    }finally{
+      button.disabled=false;
+    }
+  };
+  body.querySelector('#exportSummaryCsv').onclick=()=>{
+    downloadText('qidian-weekly-collection-summary.csv',buildWeeklySummaryCSV(data.index),'text/csv;charset=utf-8');
+    setStatus(`已导出逐周采集质量汇总表（${weeks.length} 周）`);
+  };
+  body.querySelector('#exportNotesMd').onclick=()=>{
+    downloadText('README_数据说明与字典.md',buildDatasetNotesMarkdown(data.index,data.snapshot),'text/markdown;charset=utf-8');
+    setStatus('已导出数据集说明与字段字典');
+  };
+}
 async function faq(){openDrawer('报告问答','<p>正在读取预生成问答…</p>');const token=drawerEpoch,r=await loadAnalysisFile('weekly_report.json',data.snapshot.week,true);if(token!==drawerEpoch)return;body.innerHTML=`<p class="notice">${esc(status(r))} · 匹配预生成 FAQ，不实时调用模型</p>${(r?.faq||[]).map((f,i)=>`<p><button class="link" data-faq="${i}">${esc(f.q)}</button></p>`).join('')}<form id="faqForm"><input aria-label="报告问题" name="question" placeholder="输入报告相关问题"><button>查询</button></form><div id="answer" class="chat-answer"></div>`;const answer=f=>document.querySelector('#answer').textContent=f?`报告周：${r.week}。${f.a}`:'没有匹配的预生成答案。';body.querySelectorAll('[data-faq]').forEach(b=>b.onclick=()=>answer(r.faq[Number(b.dataset.faq)]));document.querySelector('#faqForm').onsubmit=e=>{e.preventDefault();const q=new FormData(e.target).get('question').trim();const items=(r?.faq||[]).map(f=>({f,score:(f.keywords||[]).filter(k=>q.includes(k)).length})).sort((a,b)=>b.score-a.score);answer(q&&items[0]?.score?items[0].f:null);};}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-book],[data-category],[data-drawer],[data-research],[data-section]');
@@ -188,7 +255,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.book) bookDrawer(b.dataset.book,b.dataset.rankType,b.dataset.rank);
   else if(b.dataset.category) categoryDrawer(b.dataset.category);
   else if(b.dataset.research) research(b.dataset.research);
-  else ({research,methods,faq}[b.dataset.drawer])?.();
+  else ({research,methods,faq,export:exportDrawer}[b.dataset.drawer])?.();
 });
 document.querySelector('#closeDrawer').onclick=closeDrawer;dialog.addEventListener('cancel',e=>{e.preventDefault();closeDrawer();});dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)closeDrawer();});
 document.querySelector('#menu').onclick=()=>{document.body.classList.add('nav-open');document.querySelector('#navShade').hidden=false;document.querySelector('nav a').focus();};document.querySelector('#navShade').onclick=()=>{document.body.classList.remove('nav-open');document.querySelector('#navShade').hidden=true;};

@@ -255,3 +255,25 @@ def test_gap_in_rendered_forecast_and_unavailable_historical_report(market_page)
     page.goto(base + "/?week=2026-W45#/report")
     page.get_by_text("报告暂不可用", exact=True).wait_for()
     assert not any("/2026-W48/weekly_report.json" in url for url in requests)
+
+
+@pytest.mark.parametrize("width", [1280, 375])
+def test_export_drawer_and_summary_download(market_page, width):
+    page, base = market_page
+    page.set_viewport_size({"width": width, "height": 812})
+    page.goto(base + "/?week=2026-W48#/rankings")
+    page.wait_for_selector("#weekSelect")
+    if width <= 600:
+        page.locator("#menu").click()
+    page.locator('[data-drawer="export"]').click()
+    page.wait_for_selector("#exportSummaryCsv")
+    assert "2026-W48" in page.locator("#drawerBody").inner_text()
+    assert page.locator("dialog").bounding_box()["width"] <= width
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    with page.expect_download() as download_info:
+        page.locator("#exportSummaryCsv").click()
+    download = download_info.value
+    assert download.suggested_filename == "qidian-weekly-collection-summary.csv"
+    raw = download.path().read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbf")
+    assert "2026-W48" in raw.decode("utf-8-sig")

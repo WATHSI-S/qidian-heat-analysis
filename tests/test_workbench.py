@@ -33,6 +33,37 @@ def test_roundtrip_and_restart(client, tmp_path):
     assert client.get('/api/projects').json()[0]['card'] == p['card']
 
 
+def test_dataset_export_endpoint(client):
+    import io
+    import zipfile
+
+    r_zip = client.get('/api/dataset/export?format=zip&week=2026-W48')
+    assert r_zip.status_code == 200
+    assert r_zip.headers['content-type'].startswith('application/zip')
+    assert 'qidian-dataset-2026-W48.zip' in r_zip.headers['content-disposition']
+    with zipfile.ZipFile(io.BytesIO(r_zip.content)) as zf:
+        names = set(zf.namelist())
+        assert 'rankings_2026-W48.csv' in names
+        assert 'books_deduplicated.csv' in names
+        assert 'SHA256SUMS.txt' in names
+
+    for fmt in ('csv', 'books_csv', 'summary_csv'):
+        resp = client.get(f'/api/dataset/export?format={fmt}&week=2026-W48')
+        assert resp.status_code == 200
+        assert resp.headers['content-type'].startswith('text/csv')
+        assert resp.content.startswith(b'\xef\xbb\xbf')
+
+    r_json = client.get('/api/dataset/export?format=json&week=2026-W48')
+    assert r_json.status_code == 200
+    payload = r_json.json()
+    assert payload['total_weeks'] == 1
+    assert payload['weeks'][0]['week'] == '2026-W48'
+
+    assert client.get('/api/dataset/export?format=unknown').status_code == 422
+    assert client.get('/api/dataset/export?format=csv&week=bad-week').status_code == 422
+    assert client.get('/api/dataset/export?format=csv&week=2026-W20').status_code == 404
+
+
 def test_delete_project(client, tmp_path):
     deleted = client.post('/api/projects', json={'name': '待删除'}).json()
     kept = client.post('/api/projects', json={'name': '保留'}).json()

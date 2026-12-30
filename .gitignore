@@ -14,6 +14,7 @@ docs/data/
 .pytest_cache/
 data/cache/
 data/partial/
+exports/
 tests/fixtures/sample/
 
 # wrangler files

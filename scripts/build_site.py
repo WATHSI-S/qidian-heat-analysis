@@ -16,7 +16,7 @@ from analysis.metrics import build_summary
 from analysis.results import read_result, write_result
 
 PAGES = ("index", "analysis", "trends", "ai-report")
-ASSETS = [*(page + ".html" for page in PAGES), "app.js", "style.css", "js/shared.js", "js/research.js", "js/rankings.js",
+ASSETS = [*(page + ".html" for page in PAGES), "app.js", "style.css", "js/shared.js", "js/research.js", "js/rankings.js", "js/export.js",
           "vendor/echarts.min.js", "vendor/ECHARTS-LICENSE.txt", "vendor/ECHARTS-NOTICE.txt"]
 ARTIFACTS = {"summary.json", "keywords.json", "category_keywords.json", "genre_tags.json", "forecast.json",
              "association_rules.json", "clusters.json", "anomalies.json", "llm_insights.json", "weekly_report.json", "agent_insights.json"}
@@ -86,7 +86,8 @@ def build_site(source=ROOT, output=None, optional=True):
     # New HTML must not reuse an older deployment's cached styles or scripts.
     for module, dependencies in (("js/research.js", ("js/shared.js",)),
                                  ("js/rankings.js", ("js/shared.js",)),
-                                 ("app.js", ("js/shared.js", "js/research.js", "js/rankings.js"))):
+                                 ("js/export.js", ("js/shared.js",)),
+                                 ("app.js", ("js/shared.js", "js/research.js", "js/rankings.js", "js/export.js"))):
         path = output / module
         script = path.read_text(encoding="utf-8")
         for dependency in dependencies:
